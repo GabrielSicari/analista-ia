@@ -2,6 +2,8 @@
 
 [English version](README.en.md) | [Painel no ar](https://gabrielsicari.github.io/#pt/analista)
 
+![Painel do projeto](docs/painel_pt.png)
+
 Um agente que responde perguntas em português sobre crédito e voos, com números que dá para conferir. "Qual estado mais piorou no crédito rural?" vira uma consulta, uma conta feita pelo código e uma frase.
 
 **Comece pelo notebook:** [`analista_ia.ipynb`](analista_ia.ipynb) conta o projeto etapa por etapa.

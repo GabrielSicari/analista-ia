@@ -2,6 +2,8 @@
 
 [Versão em português](README.md) | [Live dashboard](https://gabrielsicari.github.io/#en/analista)
 
+![Project dashboard](docs/painel_en.png)
+
 An agent that answers questions in Portuguese about credit and flights, with numbers you can check. "Which state got worse in rural credit?" becomes a query, a calculation done by the code and a sentence.
 
 **Start with the notebook:** [`analista_ia.ipynb`](analista_ia.ipynb) tells the project step by step (in Portuguese).
