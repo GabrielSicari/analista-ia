@@ -1,6 +1,6 @@
 """Busca nos documentos do Banco Central por BM25, sem servico externo.
 
-Comecei pelo mais simples e medi (ver docs/avaliacao.md) antes de pensar em embeddings.
+Comecei pelo mais simples e medi antes de pensar em embeddings.
 """
 import json
 import math

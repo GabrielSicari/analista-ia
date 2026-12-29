@@ -1,0 +1,3 @@
+# Para rodar o modelo aberto na sua maquina
+-r requirements.txt
+llama-cpp-python==0.3.38

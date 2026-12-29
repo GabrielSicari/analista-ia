@@ -171,3 +171,15 @@ def test_pergunta_sobre_relatorio_comeca_pelos_documentos(con):
 
 def test_decimal_com_virgula():
     assert agente.virgula("16.3% de R$ 1.559 bilhões, 4.17%.") == "16,3% de R$ 1.559 bilhões, 4,17%."
+
+
+@pytest.mark.parametrize("pergunta,nomes", [
+    ("Qual a inadimplência em Ribeirão Preto?", ["Ribeirão Preto"]), ("Qual a inadimplência do Itaú?", ["Itaú"]), ("Como está em Minas Gerais?", []),
+    ("voos da Gol de Congonhas para o Santos Dumont em Janeiro", []), ("O que o Banco Central diz?", []),
+])
+def test_nome_que_a_base_nao_conhece(pergunta, nomes):
+    assert agente.nomes_estranhos(pergunta) == nomes
+
+
+def test_filtro_aceita_genero(con):
+    assert agente.filtros_sem_origem(con, {"metrica": "carteira", "filtros": {"produto": "Imobiliário"}}, "Quanto cresceu a carteira imobiliária?") == []

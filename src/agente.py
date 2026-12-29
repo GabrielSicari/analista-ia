@@ -95,7 +95,7 @@ def filtros_sem_origem(con, a: dict, pergunta: str) -> list[str]:
         except (C.ErroConsulta, KeyError, TypeError):
             continue
         nomes = {C.plano(v), C.plano(valor), C.plano(C.rotulo(dim, v))} | {n for n, x in {**C.UFS, **C.APELIDOS}.items() if x == v}
-        palavras = {w for n in nomes for w in re.findall(r"[a-z]+", n) if len(w) >= 5}
+        palavras = {w[:-1] for n in nomes for w in re.findall(r"[a-z]+", n) if len(w) >= 5}  # sem a ultima letra: imobiliario, imobiliaria
         if v in ("PF", "PJ"):
             palavras |= {"pessoa", "familia", "consumidor"} if v == "PF" else {"empresa", "juridica", "negocio"}
         if not any(re.search(rf"\b{re.escape(n)}\b", p) for n in nomes) and not any(w in p for w in palavras):
@@ -144,6 +144,16 @@ def citados_sem_filtro(a: dict, pergunta: str) -> list[str]:
     return faltam
 
 
+CONHECIDOS = set("banco central scr brasil comef relatorio estabilidade financeira resolucao quero qual quanto quantos selic janeiro fevereiro marco abril maio junho julho agosto setembro outubro novembro dezembro pf pj".split())
+
+
+def nomes_estranhos(pergunta: str) -> list[str]:
+    """Nomes proprios que a base nao conhece, como um municipio. Sem isto, a IA troca o nome por um que existe."""
+    base = {w for n in [*C.UFS, *C.APELIDOS, *C.CIAS.values(), *C.AEROPORTOS.values(), *TERMOS["produto"].values()] for w in C.plano(n).split()} | {C.plano(u) for u in C.UFS.values()} | CONHECIDOS
+    achados = re.findall(r"(?<=[a-zà-ú,] )[A-ZÀ-Ú][\wà-ú]+(?:(?: d[aeo]s?)? [A-ZÀ-Ú][\wà-ú]+)*", pergunta)
+    return [n for n in achados if not any(C.plano(w) in base for w in n.split() if w[0].isupper())]
+
+
 def virgula(texto: str) -> str:
     """16.3% -> 16,3%. Milhar (1.559) fica como esta."""
     return re.sub(r"(?<![\d.,])(\d+)\.(\d{1,2})(?![\d.])", r"\1,\2", texto)
@@ -164,7 +174,9 @@ def reserva(consultas: list[dict]) -> str:
 def perguntar(pergunta: str, modelo, con, passos: int = PASSOS) -> Resultado:
     msgs = [{"role": "system", "content": SISTEMA}, {"role": "user", "content": f"Pergunta: {pergunta}"}]
     r = Resultado("", "travada")
-    feitas, avisou, lembrou, insistiu = set(), False, False, False
+    feitas, lembrou, insistiu = set(), False, False
+    if estranhos := nomes_estranhos(pergunta):
+        msgs[1]["content"] += f"\n(A base não tem dados separados de: {', '.join(estranhos)}. Se a pergunta depende disso, recuse.)"
     inicio = ESQUEMA_DOCS if SOBRE_DOCS.search(C.plano(pergunta)) else ESQUEMA_INICIO
 
     def mostrar(busca_txt: str) -> str:
@@ -188,8 +200,7 @@ def perguntar(pergunta: str, modelo, con, passos: int = PASSOS) -> Resultado:
             volta = "Você já fez exatamente isso. Use o resultado acima e responda."
         elif acao == "consultar" and a.get("agrupar") and (a.get("filtros") or {}).get(a["agrupar"]):
             volta = f"Você filtrou e agrupou por {a['agrupar']} ao mesmo tempo. Para comparar todos, tire o filtro {a['agrupar']}."
-        elif acao == "consultar" and not avisou and (sobra := filtros_sem_origem(con, a, pergunta)):
-            avisou = True
+        elif acao == "consultar" and (sobra := filtros_sem_origem(con, a, pergunta)):
             volta = f"A pergunta não cita {', '.join(sobra)}. Refaça a consulta sem esse filtro."
         elif acao == "consultar" and not lembrou and (falta := citados_sem_filtro(a, pergunta)):
             lembrou = True
