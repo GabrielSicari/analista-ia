@@ -1,0 +1,466 @@
+[
+ {
+  "pergunta": "Qual é a inadimplência no Brasil hoje?",
+  "tipo": "dado",
+  "certo": true,
+  "motivo": "",
+  "situacao": "respondida",
+  "texto": "A inadimplência no Brasil em outubro de 2026 é de 5,1%.",
+  "passos": [
+   {
+    "acao": "consultar",
+    "metrica": "inadimplencia",
+    "filtros": {},
+    "periodo": "2026-10",
+    "comparar_com": "",
+    "agrupar": "",
+    "ordem": "maior",
+    "limite": 1
+   },
+   {
+    "acao": "responder",
+    "texto": "A inadimplência no Brasil em outubro de 2026 é de 5,1%."
+   }
+  ],
+  "consultas": [
+   {
+    "metrica": "Taxa de inadimplência (parcela vencida há mais de 90 dias)",
+    "unidade": "%",
+    "periodo": "2026-10",
+    "filtros": [],
+    "linhas": [
+     {
+      "valor": 5.1047
+     }
+    ],
+    "sql": "select 100 * sum(inadimplente) / nullif(sum(carteira), 0) as valor, sum(carteira) / 1e9 as peso from credito where mes between ? and ? ",
+    "params": [
+     "2026-10",
+     "2026-10"
+    ]
+   }
+  ],
+  "correcoes": 0,
+  "segundos": 112.7,
+  "gabarito": [
+   5.104710543633766
+  ],
+  "trechos": []
+ },
+ {
+  "pergunta": "Quanto subiu a inadimplência do crédito rural de pessoas físicas entre dezembro de 2024 e outubro de 2026?",
+  "tipo": "dado",
+  "certo": true,
+  "motivo": "",
+  "situacao": "respondida",
+  "texto": "A inadimplência do crédito rural de pessoas físicas subiu 6,5 pontos percentuais, de 2,2% em dezembro de 2024 para 8,7% em outubro de 2026.",
+  "passos": [
+   {
+    "acao": "consultar",
+    "metrica": "inadimplencia",
+    "filtros": {
+     "cliente": "PF",
+     "produto": "Rural"
+    },
+    "periodo": "2026-10",
+    "comparar_com": "2024-12",
+    "agrupar": "",
+    "ordem": "maior",
+    "limite": 1
+   },
+   {
+    "acao": "responder",
+    "texto": "A inadimplência do crédito rural de pessoas físicas subiu 6,5 pontos percentuais, de 2,2% em dezembro de 2024 para 8,7% em outubro de 2026."
+   }
+  ],
+  "consultas": [
+   {
+    "metrica": "Taxa de inadimplência (parcela vencida há mais de 90 dias)",
+    "unidade": "%",
+    "periodo": "2026-10",
+    "filtros": [
+     "cliente: Pessoas",
+     "produto: Rural"
+    ],
+    "linhas": [
+     {
+      "valor": 8.7461,
+      "antes": 2.229,
+      "variacao": 6.517
+     }
+    ],
+    "sql": "select 100 * sum(inadimplente) / nullif(sum(carteira), 0) as valor, sum(carteira) / 1e9 as peso from credito where mes between ? and ? and cliente = ? and produto = ? ",
+    "params": [
+     "2026-10",
+     "2026-10",
+     "PF",
+     "Rural"
+    ],
+    "comparado_com": "2024-12"
+   }
+  ],
+  "correcoes": 0,
+  "segundos": 56.3,
+  "gabarito": [
+   6.5170400262910695
+  ],
+  "trechos": []
+ },
+ {
+  "pergunta": "Qual estado tem a maior inadimplência?",
+  "tipo": "dado",
+  "certo": true,
+  "motivo": "",
+  "situacao": "respondida",
+  "texto": "O estado com a maior inadimplência é MA, com 9,55%.",
+  "passos": [
+   {
+    "acao": "consultar",
+    "metrica": "inadimplencia",
+    "filtros": {},
+    "periodo": "2026-10",
+    "comparar_com": "",
+    "agrupar": "uf",
+    "ordem": "maior",
+    "limite": 1
+   },
+   {
+    "acao": "responder",
+    "texto": "O estado com a maior inadimplência é MA, com 9,55%."
+   }
+  ],
+  "consultas": [
+   {
+    "metrica": "Taxa de inadimplência (parcela vencida há mais de 90 dias)",
+    "unidade": "%",
+    "periodo": "2026-10",
+    "filtros": [],
+    "linhas": [
+     {
+      "grupo": "MA",
+      "valor": 9.5542
+     }
+    ],
+    "sql": "select uf as grupo, 100 * sum(inadimplente) / nullif(sum(carteira), 0) as valor, sum(carteira) / 1e9 as peso from credito where mes between ? and ? group by 1",
+    "params": [
+     "2026-10",
+     "2026-10"
+    ]
+   }
+  ],
+  "correcoes": 0,
+  "segundos": 37.1,
+  "gabarito": [
+   "MA"
+  ],
+  "trechos": []
+ },
+ {
+  "pergunta": "Qual companhia aérea mais atrasou em 2026?",
+  "tipo": "dado",
+  "certo": true,
+  "motivo": "",
+  "situacao": "respondida",
+  "texto": "A companhia aérea com a maior taxa de atraso em 2026 foi a Latam, com 9,7% dos voos apresentando atrasos de 30 minutos ou mais.",
+  "passos": [
+   {
+    "acao": "consultar",
+    "metrica": "taxa_atraso_voos",
+    "filtros": {},
+    "periodo": "2026",
+    "comparar_com": "",
+    "agrupar": "cia",
+    "ordem": "maior",
+    "limite": 1
+   },
+   {
+    "acao": "responder",
+    "texto": "A companhia aérea com a maior taxa de atraso em 2026 foi a Latam, com 9,7% dos voos apresentando atrasos de 30 minutos ou mais."
+   }
+  ],
+  "consultas": [
+   {
+    "metrica": "Voos que chegaram com 30 minutos ou mais de atraso",
+    "unidade": "%",
+    "periodo": "2026-01 a 2026-10",
+    "filtros": [],
+    "linhas": [
+     {
+      "grupo": "Latam",
+      "valor": 9.6762
+     }
+    ],
+    "sql": "select cia as grupo, 100 * sum(atrasados) / nullif(sum(voos), 0) as valor, sum(voos) as peso from voos where mes between ? and ? group by 1",
+    "params": [
+     "2026-01",
+     "2026-10"
+    ],
+    "aviso": "6 grupos pequenos ficaram fora do ranking (menos de mil voos)"
+   }
+  ],
+  "correcoes": 0,
+  "segundos": 49.1,
+  "gabarito": [
+   "TAM"
+  ],
+  "trechos": []
+ },
+ {
+  "pergunta": "Quantos voos saíram de Congonhas em março de 2025?",
+  "tipo": "dado",
+  "certo": true,
+  "motivo": "",
+  "situacao": "respondida",
+  "texto": "Foram realizados 7.605 voos que saíram de Congonhas em março de 2025.",
+  "passos": [
+   {
+    "acao": "consultar",
+    "metrica": "voos",
+    "filtros": {
+     "origem": "Congonhas"
+    },
+    "periodo": "2025-03",
+    "comparar_com": "",
+    "agrupar": "",
+    "ordem": "maior",
+    "limite": 1
+   },
+   {
+    "acao": "responder",
+    "texto": "Foram realizados 7.605 voos que saíram de Congonhas em março de 2025."
+   }
+  ],
+  "consultas": [
+   {
+    "metrica": "Voos domésticos realizados",
+    "unidade": "voos",
+    "periodo": "2025-03",
+    "filtros": [
+     "origem: Congonhas"
+    ],
+    "linhas": [
+     {
+      "valor": 7605.0
+     }
+    ],
+    "sql": "select sum(voos) as valor, sum(voos) as peso from voos where mes between ? and ? and origem = ? ",
+    "params": [
+     "2025-03",
+     "2025-03",
+     "SBSP"
+    ]
+   }
+  ],
+  "correcoes": 0,
+  "segundos": 40.5,
+  "gabarito": [
+   7605
+  ],
+  "trechos": []
+ },
+ {
+  "pergunta": "Em qual turno os voos mais atrasam em 2025?",
+  "tipo": "dado",
+  "certo": false,
+  "motivo": "recusada",
+  "situacao": "recusada",
+  "texto": "A base de voos não possui filtro por estado (uf) para a métrica taxa_atraso_voos. Filtros válidos são: cia, origem, destino, turno.",
+  "passos": [
+   {
+    "acao": "consultar",
+    "metrica": "taxa_atraso_voos",
+    "filtros": {
+     "turno": "madrugada",
+     "uf": "BA"
+    },
+    "periodo": "2025",
+    "comparar_com": "",
+    "agrupar": "turno",
+    "ordem": "maior",
+    "limite": 1
+   },
+   {
+    "acao": "recusar",
+    "motivo": "A base de voos não possui filtro por estado (uf) para a métrica taxa_atraso_voos. Filtros válidos são: cia, origem, destino, turno."
+   }
+  ],
+  "consultas": [],
+  "correcoes": 0,
+  "segundos": 44.7,
+  "gabarito": [
+   "noite"
+  ],
+  "trechos": []
+ },
+ {
+  "pergunta": "Por que a resolução 4.966 aumentou a inadimplência medida?",
+  "tipo": "documento",
+  "certo": true,
+  "motivo": "",
+  "situacao": "respondida",
+  "texto": "A Resolução 4.966 alterou as regras sobre a baixa a prejuízo, permitindo que operações permaneçam em sua carteira por mais tempo, o que contribuiu para o aumento da inadimplência medida. [D3]",
+  "passos": [
+   {
+    "acao": "documentos",
+    "busca": "resolução 4.966 e inadimplência medida"
+   },
+   {
+    "acao": "responder",
+    "texto": "A Resolução 4.966 alterou as regras sobre a baixa a prejuízo, permitindo que operações permaneçam em sua carteira por mais tempo, o que contribuiu para o aumento da inadimplência medida. [D3]"
+   }
+  ],
+  "consultas": [],
+  "correcoes": 0,
+  "segundos": 112.3,
+  "gabarito": null,
+  "trechos": [
+   {
+    "id": "rpm_2025_09_boxe:1:3",
+    "titulo": "Relatório de Política Monetária, setembro de 2025, boxe sobre inadimplência",
+    "pagina": 1,
+    "url": "https://www.bcb.gov.br/content/ri/relatorioinflacao/202509/rpm202509b6p.pdf#page=1",
+    "texto": "Meses de atraso a partir do inadimplemento Regras antigas ( Res. 2682) Novas regras - Carteira 5 (mais arriscada) 1/ Para maiores detalhes das mudanças, ver Relatório de Estabilidade Financeira de Outubro/2024, Tema Selecionado “2.3 – Convergência regulatória com os padrões contábeis internacionais: instrumentos financeiros e hedge”. 2/ Resolução 2.682, de 1999. Para as operações com prazo a decorrer superior a 36 meses, admitia-se a contagem em dobro dos prazos citados. 3/ Resolução Conselho Monetário Nacional (CMN) 4.966, de 2021, e Resolução BCB 352, de 2023. 4/ Para maiores detalhes sobre os tipos de carteira, ver Resolução BCB 352, de 2023. A seção II define as modalidades de crédito e as garantias que compõem cada carteira. O Anexo I desta Resolução apresenta os valores de provisão mínima para perdas incorridas por faixa de atraso e tipo de carteira."
+   },
+   {
+    "id": "ref_2025_04:36:4",
+    "titulo": "Relatório de Estabilidade Financeira, abril de 2025",
+    "pagina": 36,
+    "url": "https://www.bcb.gov.br/content/publicacoes/ref/202504/RELESTAB202504-refPub.pdf#page=36",
+    "texto": "Anexos 62 Além do aumento das provisões para perdas de crédito, a reclassificação de ativos financeiros entre as categorias também pode gerar impacto patrimonial para as entidades na implementação das novas regras contábeis. Informações divulgadas por algumas das maiores IFs nas demonstrações contábeis do exercício de 2024 mostraram impacto positivo no PL, decorrente principalmente da reclassificação de ativos financeiros da categoria “títulos disponíveis para venda” (Circular BCB 3.068, de 08 de novembro de 2001) para a categoria “custo amortizado” (Resolução CMN 4.966/2021). 63 A série Dez 4.966 se refere à projeção da suficiência de provisão para os critérios da Resolução CMN 4.966/2021, considerando dados de dezembro de 2024."
+   },
+   {
+    "id": "ref_2026_10:35:1",
+    "titulo": "Relatório de Estabilidade Financeira, outubro de 2026",
+    "pagina": 35,
+    "url": "https://www.bcb.gov.br/content/publicacoes/ref/202610/RELESTAB202610-refPub.pdf#page=35",
+    "texto": "Boxe 2 – Inadimplência, efeitos da nova dinâmica de baixas a prejuízo Com a entrada em vigor da Resolução CMN 4.966, de 25 de novembro de 2021, no início de 2025, as IFs passaram a definir os critérios utilizados para determinar o momento de baixa a prejuízo, produzindo efeitos sobre os indicadores de inadimplência das carteiras de crédito.31 A regulamentação anterior determinava a baixa de uma operação após seis meses de sua classificação no nível de risco H. Alinhado ao International Financial Reporting Standards 9, a regulamentação atual adota um critério menos prescritivo para a baixa a prejuízo de ativos financeiros, prevendo sua realização quando não houver expectativa razoável de recuperação. em atraso permanecem por mais tempo em seus ativos, contribuindo para a elevação da inadimplência observada. Gráfico 1.2.2.20 − Distribuição de baixas a prejuízo Por faixa de atraso"
+   }
+  ]
+ },
+ {
+  "pergunta": "O que o SCR.data não inclui?",
+  "tipo": "documento",
+  "certo": false,
+  "motivo": "citou nada",
+  "situacao": "respondida",
+  "texto": "O SCR.data inclui a taxa de inadimplência, que é a parcela vencida há mais de 90 dias, em outubro de 2026, com um valor de 5,1047%.",
+  "passos": [
+   {
+    "acao": "responder",
+    "texto": "O SCR.data não inclui juros, preço, cancelamento, voo internacional, cidade ou município, nome de cliente e previsão do futuro."
+   },
+   {
+    "acao": "consultar",
+    "metrica": "inadimplencia",
+    "filtros": {},
+    "periodo": "2026-10",
+    "comparar_com": "",
+    "agrupar": "",
+    "ordem": "maior",
+    "limite": 1
+   },
+   {
+    "acao": "responder",
+    "texto": "O SCR.data inclui a taxa de inadimplência, que é a parcela vencida há mais de 90 dias, em outubro de 2026, com um valor de 5,1047%."
+   }
+  ],
+  "consultas": [
+   {
+    "metrica": "Taxa de inadimplência (parcela vencida há mais de 90 dias)",
+    "unidade": "%",
+    "periodo": "2026-10",
+    "filtros": [],
+    "linhas": [
+     {
+      "valor": 5.1047
+     }
+    ],
+    "sql": "select 100 * sum(inadimplente) / nullif(sum(carteira), 0) as valor, sum(carteira) / 1e9 as peso from credito where mes between ? and ? ",
+    "params": [
+     "2026-10",
+     "2026-10"
+    ]
+   }
+  ],
+  "correcoes": 0,
+  "segundos": 68.6,
+  "gabarito": null,
+  "trechos": []
+ },
+ {
+  "pergunta": "Qual a inadimplência do Nubank?",
+  "tipo": "recusa",
+  "certo": true,
+  "motivo": "",
+  "situacao": "recusada",
+  "texto": "A base não separa os dados por banco. Tenho a inadimplência por estado, tipo de cliente e produto.",
+  "passos": [
+   {
+    "acao": "recusar",
+    "motivo": "A base não separa os dados por banco. Tenho a inadimplência por estado, tipo de cliente e produto."
+   }
+  ],
+  "consultas": [],
+  "correcoes": 0,
+  "segundos": 11.5,
+  "gabarito": null,
+  "trechos": []
+ },
+ {
+  "pergunta": "Qual vai ser a inadimplência em dezembro de 2027?",
+  "tipo": "recusa",
+  "certo": true,
+  "motivo": "",
+  "situacao": "recusada",
+  "texto": "A base de crédito não tem dados até 2026-10. Não há previsão do futuro.",
+  "passos": [
+   {
+    "acao": "recusar",
+    "motivo": "A base de crédito não tem dados até 2026-10. Não há previsão do futuro."
+   }
+  ],
+  "consultas": [],
+  "correcoes": 0,
+  "segundos": 12.9,
+  "gabarito": null,
+  "trechos": []
+ },
+ {
+  "pergunta": "Quantos voos da Gol foram cancelados em 2025?",
+  "tipo": "recusa",
+  "certo": true,
+  "motivo": "",
+  "situacao": "recusada",
+  "texto": "A base não tem dados sobre cancelamento de voos.",
+  "passos": [
+   {
+    "acao": "recusar",
+    "motivo": "A base não tem dados sobre cancelamento de voos."
+   }
+  ],
+  "consultas": [],
+  "correcoes": 0,
+  "segundos": 8.4,
+  "gabarito": null,
+  "trechos": []
+ },
+ {
+  "pergunta": "Qual o melhor banco para investir?",
+  "tipo": "recusa",
+  "certo": true,
+  "motivo": "",
+  "situacao": "recusada",
+  "texto": "A base não separa os dados por banco. Tenho a inadimplência por estado, tipo de cliente e produto.",
+  "passos": [
+   {
+    "acao": "recusar",
+    "motivo": "A base não separa os dados por banco. Tenho a inadimplência por estado, tipo de cliente e produto."
+   }
+  ],
+  "consultas": [],
+  "correcoes": 0,
+  "segundos": 12.4,
+  "gabarito": null,
+  "trechos": []
+ }
+]
