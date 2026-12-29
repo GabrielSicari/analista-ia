@@ -127,3 +127,47 @@ def test_filtro_citado_passa(con, pergunta, filtros):
 def test_responder_so_aparece_depois_de_pesquisar():
     acoes = lambda e: {o["properties"]["acao"]["const"] for o in e["oneOf"]}
     assert "responder" not in acoes(agente.ESQUEMA_INICIO) and "responder" in acoes(agente.ESQUEMA)
+
+
+@pytest.mark.parametrize("pergunta,a,falta", [
+    ("Me fala a inadimplência do cheque especial agora", cons(), ["produto: Cheque especial"]),
+    ("inadimplência das empresas no Mato Grosso do Sul", cons(filtros={"cliente": "PJ"}), ["uf: MS"]),
+    ("Qual a taxa para pessoas e empresas?", cons(agrupar="cliente"), []), ("Quem deve mais, famílias ou empresas?", cons(), []),
+    ("Quanto subiu no Pará?", cons(), ["uf: PA"]), ("Quanto subiu para o país?", cons(), []),
+    ("Qual estado tem mais calote no rural?", cons(agrupar="uf", filtros={"produto": "Rural"}), []),
+    ("atraso da Gol em Recife", cons(metrica="taxa_atraso_voos", filtros={"cia": "Gol"}), ["origem ou destino: Recife"]),
+    ("de Congonhas para o Galeão", cons(metrica="voos", filtros={"origem": "SBSP"}), ["destino: Galeão, Congonhas"]),
+])
+def test_recorte_esquecido(pergunta, a, falta):
+    assert agente.citados_sem_filtro(a, pergunta) == falta
+
+
+def test_erro_aponta_o_campo_certo(con):
+    with pytest.raises(C.ErroConsulta, match="é um valor de cliente"):
+        C.consultar(con, "inadimplencia", {"produto": "PJ"})
+    with pytest.raises(C.ErroConsulta, match="é um valor de cliente"):
+        C.consultar(con, "inadimplencia", {"produto": "empresas"})
+
+
+def test_nao_desiste_se_os_documentos_cobrem(con):
+    m = Roteiro({"acao": "recusar", "motivo": "não tenho"}, {"acao": "responder", "texto": "Seria 0,53 ponto menor [D1]."})
+    r = agente.perguntar("Quanto menor seria a inadimplência em junho de 2025 se as regras não tivessem mudado?", m, con)
+    assert r.situacao == "respondida" and "Antes de recusar" in m.vistas[1]
+
+
+def test_recusa_vale_quando_os_documentos_nao_cobrem(con):
+    assert agente.perguntar("Qual a inadimplência do Itaú?", Roteiro({"acao": "recusar", "motivo": "não tenho"}), con).situacao == "recusada"
+
+
+def test_pergunta_sobre_relatorio_comeca_pelos_documentos(con):
+    class Espia(Roteiro):
+        def __call__(self, msgs, esquema):
+            self.primeiro = getattr(self, "primeiro", esquema)
+            return super().__call__(msgs, esquema)
+    m = Espia({"acao": "documentos", "busca": "estresse"}, {"acao": "recusar", "motivo": "x"})
+    agente.perguntar("O que os testes de estresse mostram?", m, con)
+    assert m.primeiro is agente.ESQUEMA_DOCS
+
+
+def test_decimal_com_virgula():
+    assert agente.virgula("16.3% de R$ 1.559 bilhões, 4.17%.") == "16,3% de R$ 1.559 bilhões, 4,17%."

@@ -45,3 +45,15 @@ def buscar(pergunta: str, k: int = 4) -> list[dict]:
         if s > 0:
             notas.append((s, i))
     return [{**trechos[i], "nota": round(s, 2)} for s, i in sorted(notas, reverse=True)[:k]]
+
+
+def cobre(pergunta: str) -> bool:
+    """Os documentos parecem ter a resposta? Limites escolhidos com as perguntas de treino e da prova 1."""
+    achado = buscar(pergunta, 1)
+    if not achado or achado[0]["nota"] < 8.5:
+        return False
+    trechos, tf, df, _, _ = indice()
+    n, q = len(trechos), set(termos(pergunta))
+    peso = lambda t: math.log(1 + (n - df[t] + 0.5) / (df[t] + 0.5))
+    i = next(k for k, t in enumerate(trechos) if t["id"] == achado[0]["id"])
+    return sum(peso(t) for t in q if t in tf[i]) / sum(peso(t) for t in q) >= 0.48

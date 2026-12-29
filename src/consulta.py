@@ -85,6 +85,11 @@ def resolver(con, tabela: str, dim: str, valor: str) -> str:
     contem = {v for n, v in nomes.items() if len(p) >= 4 and p in n}
     if len(contem) == 1:
         return contem.pop()
+    for outra in DIMENSOES[tabela]:
+        if outra != dim:
+            alt = {plano(v): v for v in _valores(con, tabela, outra)} | ({n: x for n, x in APELIDOS.items()} if outra == "cliente" else {})
+            if p in alt and alt[p] in _valores(con, tabela, outra):
+                raise ErroConsulta(f"'{valor}' é um valor de {outra}, não de {dim}. Use o filtro {outra}: {alt[p]}")
     perto = difflib.get_close_matches(p, nomes, 3, 0.6)
     dica = ", ".join(perto or [rotulo(dim, v) for v in validos[:20]])
     raise ErroConsulta(f"'{valor}' não existe em {dim}. Opções próximas: {dica}")

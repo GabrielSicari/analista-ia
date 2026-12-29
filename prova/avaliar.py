@@ -1,4 +1,4 @@
-"""Roda a prova e grava cada resposta. Uso: python prova/avaliar.py treino|teste"""
+"""Roda a prova e grava cada resposta. Uso: python prova/avaliar.py treino|prova1|prova2"""
 import json
 import re
 import sys

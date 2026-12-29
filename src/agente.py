@@ -28,6 +28,9 @@ _RECUSAR = {"type": "object", "properties": {"acao": {"const": "recusar"}, "moti
 _RESPONDER = {"type": "object", "properties": {"acao": {"const": "responder"}, "texto": _txt}, "required": ["acao", "texto"], "additionalProperties": False}
 # Antes de consultar algo, 'responder' nem existe como opcao.
 ESQUEMA_INICIO = {"oneOf": [_consulta("credito"), _consulta("voos"), _DOCS, _RECUSAR]}
+# Perguntas que citam relatorio, norma ou metodologia comecam sempre pelos documentos.
+ESQUEMA_DOCS = {"oneOf": [_DOCS]}
+SOBRE_DOCS = re.compile(r"\b(relatorio|comef|metodologia|contrafactual|scr|resolucao|testes? de estresse|banco central (diz|define|explica|fala))\b")
 ESQUEMA = {"oneOf": ESQUEMA_INICIO["oneOf"] + [_RESPONDER]}
 
 SISTEMA = """Você é um analista de dados. Responde em português, em uma ou duas frases, só com o que as ferramentas devolverem. /no_think
@@ -36,7 +39,7 @@ A cada passo, devolva UM JSON com uma destas ações:
 1. consultar: busca números na base.
 2. documentos: busca trechos de relatórios do Banco Central. Use sempre que a pergunta for sobre causa, regra, conceito, relatório ou sobre como o SCR.data é feito.
 3. responder: resposta final. Só depois de consultar ou buscar. Copie os números do resultado, sem calcular outros. Diga o período. Ao usar documento, cite [D1], [D2].
-4. recusar: quando a pergunta pede algo que a base não tem.
+4. recusar: quando a pergunta pede algo que a base não tem. No motivo, diga em uma frase o que falta e o que você pode responder.
 
 BASE DE CRÉDITO (Brasil, por mês, 2017-01 a 2026-10)
 Métricas: inadimplencia (%), atraso_curto (%), carteira (R$ bilhões), valor_inadimplente (R$ bilhões)
@@ -55,6 +58,8 @@ COMO PREENCHER consultar
 EXEMPLOS
 Pergunta: Qual companhia teve mais voos em 2024?
 {"acao":"consultar","metrica":"voos","filtros":{},"periodo":"2024","comparar_com":"","agrupar":"cia","ordem":"maior","limite":3}
+Pergunta: Quem tem mais valor inadimplente, pessoas ou empresas?
+{"acao":"consultar","metrica":"valor_inadimplente","filtros":{},"periodo":"","comparar_com":"","agrupar":"cliente","ordem":"maior","limite":2}
 Pergunta: Quanto subiu a inadimplência do consignado na Bahia de janeiro de 2024 a janeiro de 2026?
 {"acao":"consultar","metrica":"inadimplencia","filtros":{"uf":"BA","produto":"Consignado"},"periodo":"2026-01","comparar_com":"2024-01","agrupar":"","ordem":"maior","limite":1}
 Resultado: {"unidade":"%","periodo":"2026-01","comparado_com":"2024-01","linhas":[{"valor":4.1234,"antes":3.0123,"variacao":1.1111}]}
@@ -98,6 +103,52 @@ def filtros_sem_origem(con, a: dict, pergunta: str) -> list[str]:
     return ruins
 
 
+TERMOS = {
+    "produto": {"cheque especial": "Cheque especial", "consignad": "Consignado", "rural": "Rural", "imobiliari": "Imobiliário", "veiculo": "Veículos", "capital de giro": "Capital de giro",
+                "microcredito": "Microcrédito", "recebive": "Recebíveis", "comercio exterior": "Comércio exterior", "credito pessoal": "Crédito pessoal",
+                "rotativo": "Cartão rotativo e parcelado", "cartao a vista": "Cartão à vista", "infraestrutura": "Projetos e infraestrutura"},
+    "cliente": {"pessoas fisicas": "PF", "pessoa fisica": "PF", "familias": "PF", "empresas": "PJ", "pessoas juridicas": "PJ", "pessoa juridica": "PJ"},
+    "cia": {"azul": "AZU", "gol": "GLO", "latam": "TAM", "voepass": "PTB"},
+    "turno": {"de madrugada": "madrugada", "de manha": "manhã", "a tarde": "tarde", "a noite": "noite"},
+}
+
+
+def citados_sem_filtro(a: dict, pergunta: str) -> list[str]:
+    """O contrario: a pergunta cita um recorte e a consulta esqueceu. O numero sairia certo, mas do Brasil inteiro."""
+    if a.get("metrica") not in C.METRICAS:
+        return []
+    dims, p = C.DIMENSOES[C.METRICAS[a["metrica"]].tabela], C.plano(pergunta)
+    usados = {d for d, v in (a.get("filtros") or {}).items() if v} | {a.get("agrupar")}
+    faltam = []
+    for dim, mapa in TERMOS.items():
+        achados = {v for t, v in mapa.items() if re.search(rf"\b{t}", p)}
+        # Dois valores do mesmo tipo ('pessoas ou empresas') pedem comparacao, nao filtro.
+        if dim in dims and dim not in usados and len(achados) == 1:
+            faltam.append(f"{dim}: {C.rotulo(dim, achados.pop())}")
+    if "uf" in dims and "uf" not in usados:
+        # 'Pará' so conta com acento, para nao confundir com a preposicao. O nome mais longo vence ('Mato Grosso do Sul').
+        nomes = [n for n in sorted(C.UFS, key=len, reverse=True) if (re.search(rf"\b{n}\b", p) if n != "para" else re.search(r"\bPará\b", pergunta))]
+        siglas = [s for s in C.UFS.values() if re.search(rf"\b{s}\b", pergunta)]
+        if nomes:
+            nomes = [n for n in nomes if not any(n != m and n in m for m in nomes)]
+        if len(nomes) + len(siglas) == 1:
+            faltam.append(f"uf: {C.UFS[nomes[0]] if nomes else siglas[0]}")
+    if "origem" in dims:
+        citados = {c for n, c in [(C.plano(n), c) for c, n in C.AEROPORTOS.items()] + [(n, c) for n, c in C.APELIDOS.items() if c in C.AEROPORTOS] if re.search(rf"\b{n}\b", p)}
+        livres = {"origem", "destino"} - usados
+        if len(citados) == 1 and len(livres) == 2:
+            c = citados.pop()
+            faltam.append(f"origem ou destino: {C.AEROPORTOS[c]}")
+        elif len(citados) == 2 and livres:
+            faltam.append(f"{' e '.join(sorted(livres))}: {', '.join(C.AEROPORTOS[c] for c in sorted(citados))}")
+    return faltam
+
+
+def virgula(texto: str) -> str:
+    """16.3% -> 16,3%. Milhar (1.559) fica como esta."""
+    return re.sub(r"(?<![\d.,])(\d+)\.(\d{1,2})(?![\d.])", r"\1,\2", texto)
+
+
 def _enxuto(r: dict) -> str:
     return json.dumps({k: v for k, v in r.items() if k not in ("sql", "params")}, ensure_ascii=False)
 
@@ -113,9 +164,18 @@ def reserva(consultas: list[dict]) -> str:
 def perguntar(pergunta: str, modelo, con, passos: int = PASSOS) -> Resultado:
     msgs = [{"role": "system", "content": SISTEMA}, {"role": "user", "content": f"Pergunta: {pergunta}"}]
     r = Resultado("", "travada")
-    feitas, avisou = set(), False
+    feitas, avisou, lembrou, insistiu = set(), False, False, False
+    inicio = ESQUEMA_DOCS if SOBRE_DOCS.search(C.plano(pergunta)) else ESQUEMA_INICIO
+
+    def mostrar(busca_txt: str) -> str:
+        achados = [t for t in busca.buscar(busca_txt, 3) if t["id"] not in {x["id"] for x in r.trechos}]
+        base = len(r.trechos)
+        r.trechos += achados
+        return "Trechos:\n" + "\n".join(f"[D{base + i}] {t['titulo']}, página {t['pagina']}: {t['texto']}" for i, t in enumerate(achados, 1)) + \
+               "\nFim dos trechos. Responda citando [D1] etc., ou recuse se eles não responderem."
+
     for _ in range(passos):
-        bruto = modelo(msgs, ESQUEMA if r.consultas or r.trechos else ESQUEMA_INICIO)
+        bruto = modelo(msgs, ESQUEMA if r.consultas or r.trechos else inicio)
         try:
             a = json.loads(bruto)
         except json.JSONDecodeError:
@@ -131,6 +191,9 @@ def perguntar(pergunta: str, modelo, con, passos: int = PASSOS) -> Resultado:
         elif acao == "consultar" and not avisou and (sobra := filtros_sem_origem(con, a, pergunta)):
             avisou = True
             volta = f"A pergunta não cita {', '.join(sobra)}. Refaça a consulta sem esse filtro."
+        elif acao == "consultar" and not lembrou and (falta := citados_sem_filtro(a, pergunta)):
+            lembrou = True
+            volta = f"A pergunta cita um recorte que ficou de fora ({'; '.join(falta)}). Refaça a consulta com esse filtro."
         elif acao == "consultar":
             try:
                 q = C.consultar(con, a.get("metrica"), a.get("filtros"), a.get("periodo"), a.get("comparar_com"), a.get("agrupar") or None, a.get("ordem", "maior"), a.get("limite", 5))
@@ -139,11 +202,10 @@ def perguntar(pergunta: str, modelo, con, passos: int = PASSOS) -> Resultado:
             except C.ErroConsulta as e:
                 volta = f"Erro: {e}. Corrija a consulta, ou recuse se a base não tiver isso."
         elif acao == "documentos":
-            achados = [t for t in busca.buscar(a.get("busca", "") or pergunta, 3) if t["id"] not in {x["id"] for x in r.trechos}]
-            base = len(r.trechos)
-            r.trechos += achados
-            volta = "Trechos:\n" + "\n".join(f"[D{base + i}] {t['titulo']}, página {t['pagina']}: {t['texto']}" for i, t in enumerate(achados, 1)) + \
-                    "\nFim dos trechos. Responda citando [D1] etc., ou recuse se eles não responderem."
+            volta = mostrar(a.get("busca") or pergunta)
+        elif acao == "recusar" and not insistiu and not r.consultas and not r.trechos and busca.cobre(pergunta):
+            insistiu = True
+            volta = "Antes de recusar, veja o que há nos documentos. " + mostrar(pergunta)
         elif acao == "recusar":
             r.texto, r.situacao = a.get("motivo", ""), "recusada"
             return r
@@ -159,7 +221,7 @@ def perguntar(pergunta: str, modelo, con, passos: int = PASSOS) -> Resultado:
             elif r.trechos and not r.consultas and not any(int(n) <= len(r.trechos) for n in re.findall(r"\[D(\d+)\]", texto)):
                 volta = "Faltou citar o trecho usado, como [D1]. Reescreva com a citação."
             else:
-                r.texto, r.situacao = texto, "respondida"
+                r.texto, r.situacao = virgula(texto), "respondida"
                 return r
         feitas.add(json.dumps(a, sort_keys=True))
         msgs.append({"role": "user", "content": volta})

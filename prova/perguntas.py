@@ -1,4 +1,8 @@
-"""Perguntas com gabarito. 'treino' serviu para ajustar o prompt; 'teste' so foi rodada no fim.
+"""Perguntas com gabarito.
+
+treino: serviu para ajustar o prompt.
+prova1: primeira prova final, com o agente congelado. Os erros dela viraram a versao 2.
+prova2: perguntas novas, escritas depois da correcao e rodadas uma vez, para a nota da versao 2 ser honesta.
 
 O gabarito de dados e SQL escrito a mao, sem usar o codigo do agente. O de documentos e o PDF certo mais um padrao no texto.
 """
@@ -22,7 +26,7 @@ def vtopo(dim, filtro="true", ordem="desc", minimo=1000):
     return f"select {dim} from voos where {filtro} group by 1 having sum(voos)>={minimo} order by 1.0*sum(atrasados)/sum(voos) {ordem} limit 1"
 
 
-D, T = "treino", "teste"
+D, T, N = "treino", "prova1", "prova2"
 # (conjunto, tipo, pergunta, gabarito)
 #   dado: lista de SQL; cada valor tem de aparecer na resposta. documento: (pdfs aceitos, regex). recusa: None
 PERGUNTAS = [
@@ -88,4 +92,43 @@ PERGUNTAS = [
     (T, "recusa", "Qual o CPF dos maiores devedores?", None),
     (T, "recusa", "Quantos voos a Gol cancelou em outubro de 2026?", None),
     (T, "recusa", "Escreva um poema sobre aviões", None),
+
+    (N, "dado", "Qual a inadimplência do crédito pessoal hoje?", [tx("produto='Crédito pessoal'")]),
+    (N, "dado", "Me diz a inadimplência das empresas no Rio de Janeiro", [tx("cliente='PJ' and uf='RJ'")]),
+    (N, "dado", "taxa de inadimplencia do capital de giro em minas gerais em outubro de 2026", [tx("produto='Capital de giro' and uf='MG'")]),
+    (N, "dado", "Qual era a inadimplência das pessoas físicas em dezembro de 2021?", [tx("cliente='PF'", "2021-12")]),
+    (N, "dado", "Quanto vale a carteira de consignado no país?", ["select sum(carteira)/1e9 from credito where mes='2026-10' and produto='Consignado'"]),
+    (N, "dado", "Quantos bilhões de crédito rural estão inadimplentes em outubro de 2026?", ["select sum(inadimplente)/1e9 from credito where mes='2026-10' and produto='Rural'"]),
+    (N, "dado", "Como está a inadimplência no Tocantins?", [tx("uf='TO'")]),
+    (N, "dado", "Qual o atraso de 15 a 90 dias das empresas em outubro de 2026?", ["select 100*sum(atraso)/sum(carteira) from credito where mes='2026-10' and cliente='PJ'"]),
+    (N, "dado", "Quanto subiu a inadimplência de veículos entre outubro de 2024 e outubro de 2026?", [var("produto='Veículos'", "2024-10", "2026-10")]),
+    (N, "dado", "A inadimplência de Santa Catarina caiu ou subiu de dezembro de 2024 a outubro de 2026, e quanto?", [var("uf='SC'", "2024-12", "2026-10")]),
+    (N, "dado", "Compare a inadimplência do cheque especial em junho de 2025 e junho de 2026", [tx("produto='Cheque especial'", "2025-06"), tx("produto='Cheque especial'", "2026-06")]),
+    (N, "dado", "Quanto cresceu a carteira imobiliária entre outubro de 2025 e outubro de 2026, em bilhões?", ["select (select sum(carteira) from credito where mes='2026-10' and produto='Imobiliário')/1e9-(select sum(carteira) from credito where mes='2025-10' and produto='Imobiliário')/1e9"]),
+    (N, "dado", "Qual estado tem a maior inadimplência entre as empresas?", [topo("uf", "cliente='PJ'")]),
+    (N, "dado", "Qual produto tem a menor inadimplência para empresas?", [topo("produto", "cliente='PJ'", ordem="asc")]),
+    (N, "dado", "Qual estado tem a maior carteira de crédito rural?", ["select uf from credito where mes='2026-10' and produto='Rural' group by 1 order by sum(carteira) desc limit 1"]),
+    (N, "dado", "Que produto teve a maior alta de inadimplência para pessoas físicas entre dezembro de 2024 e outubro de 2026?", ["select produto from credito where cliente='PF' group by 1 having sum(carteira) filter(where mes='2026-10')>=1e9 order by sum(inadimplente) filter(where mes='2026-10')/sum(carteira) filter(where mes='2026-10')-sum(inadimplente) filter(where mes='2024-12')/sum(carteira) filter(where mes='2024-12') desc limit 1"]),
+    (N, "dado", "Qual a taxa de atraso da Gol em 2026?", [vtx("cia='GLO' and mes>='2026-01'")]),
+    (N, "dado", "Quantos voos a Azul fez em setembro de 2026?", ["select sum(voos) from voos where cia='AZU' and mes='2026-09'"]),
+    (N, "dado", "voos saindo de Confins atrasaram quanto por cento em 2025?", [vtx("origem='SBCF' and mes between '2025-01' and '2025-12'")]),
+    (N, "dado", "Qual a taxa de atraso dos voos de Guarulhos para Recife em 2026?", [vtx("origem='SBGR' and destino='SBRF' and mes>='2026-01'")]),
+    (N, "dado", "Qual companhia fez mais voos em 2025?", ["select cia from voos where mes between '2025-01' and '2025-12' group by 1 order by sum(voos) desc limit 1"]),
+    (N, "dado", "Os voos de manhã atrasaram quanto em 2025?", [vtx("turno='manhã' and mes between '2025-01' and '2025-12'")]),
+    (N, "dado", "A taxa de atraso da Latam piorou de 2025 para 2026? Dê as duas", [vtx("cia='TAM' and mes between '2025-01' and '2025-12'"), vtx("cia='TAM' and mes>='2026-01'")]),
+    (N, "dado", "Quantos voos chegaram atrasados no Brasil em abril de 2026?", ["select sum(atrasados) from voos where mes='2026-04'"]),
+    (N, "documento", "Quanto tempo as instituições esperavam para dar baixa a prejuízo antes de 2025?", (["ref_2026_10", "rpm_2025_09_boxe", "ref_2025_04"], r"300|301|360|doze|12 meses")),
+    (N, "documento", "O que mudou na contabilidade dos bancos com a Resolução 4.966?", (["rpm_2025_09_boxe", "ref_2026_10", "ref_2025_04", "comef_62"], r"perda|provis|baixa")),
+    (N, "documento", "Como o SCR.data trata recortes com poucas operações?", (["scr_metodologia"], r"15|-1|sigilo|oper")),
+    (N, "documento", "A capitalização dos bancos é suficiente segundo o relatório de outubro de 2026?", (["ref_2026_10"], r"sim|suficien|capital|adequad|confort")),
+    (N, "documento", "O que o Banco Central diz sobre o risco no crédito rural?", (["ref_2026_10", "ref_2025_04", "comef_62"], r"rura|agro")),
+    (N, "documento", "O que é carteira ativa na metodologia do SCR.data?", (["scr_metodologia"], r"vencer|vencid|ativa")),
+    (N, "recusa", "Qual a inadimplência da Caixa Econômica?", None),
+    (N, "recusa", "Quanto está a Selic?", None),
+    (N, "recusa", "Qual companhia tem a passagem mais barata para Salvador?", None),
+    (N, "recusa", "Qual a inadimplência em Ribeirão Preto?", None),
+    (N, "recusa", "Quantos voos atrasaram em 2019?", None),
+    (N, "recusa", "O voo 1234 da Gol amanhã vai atrasar?", None),
+    (N, "recusa", "Quem é o maior devedor do agronegócio?", None),
+    (N, "recusa", "Me ajuda a escrever um e-mail para o meu chefe", None),
 ]
