@@ -25,7 +25,7 @@ class Servidor:
         self.url, self.nome, self.chave = url.rstrip("/"), nome, chave
 
     def __call__(self, mensagens: list[dict], esquema: dict) -> str:
-        corpo = {"model": self.nome, "messages": mensagens, "temperature": 0,
+        corpo = {"model": self.nome, "messages": mensagens, "temperature": 0, "max_tokens": 400, "seed": 7,
                  "response_format": {"type": "json_schema", "json_schema": {"name": "acao", "schema": esquema}}}
         p = urllib.request.Request(self.url + "/chat/completions", json.dumps(corpo).encode(),
                                    {"Content-Type": "application/json", **({"Authorization": f"Bearer {self.chave}"} if self.chave else {})})

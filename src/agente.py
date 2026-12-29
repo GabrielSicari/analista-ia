@@ -154,6 +154,30 @@ def nomes_estranhos(pergunta: str) -> list[str]:
     return [n for n in achados if not any(C.plano(w) in base for w in n.split() if w[0].isupper())]
 
 
+MESES = re.compile(r"\b(janeiro|fevereiro|marco|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro|mes|meses|semestre|trimestre|bimestre|inicio|comeco|fim|final)\b|\b20\d\d-\d\d\b|\b\d{1,2}/(20)?\d\d\b")
+
+
+def anos_inteiros(a: dict, pergunta: str) -> dict:
+    """'De 2025 para 2026' em metrica de fluxo compara os anos, nao janeiro com janeiro. Se a pergunta cita mes ou parte do ano, nada muda."""
+    if a.get("metrica") not in C.METRICAS or C.METRICAS[a["metrica"]].estoque or MESES.search(C.plano(pergunta)):
+        return a
+    anos, novo = set(re.findall(r"\b20\d\d\b", pergunta)), dict(a)
+    for campo in ("periodo", "comparar_com"):
+        m = re.fullmatch(r"(20\d\d)-\d\d(?:\s*/\s*(20\d\d)-\d\d)?", str(a.get(campo) or "").strip())
+        if m and m[1] in anos and m[2] in (None, m[1]):
+            novo[campo] = m[1]
+    return novo
+
+
+def citacoes(texto: str, n: int) -> str:
+    """(D1), D1 e [D1, D2] viram [D1] e [D1][D2]. So vale para trechos que existem."""
+    vale = lambda x: 1 <= int(x) <= n
+    lista = r"D\d+(?:\s*(?:,|;|e)\s*D?\d+)+"
+    texto = re.sub(rf"\[\s*({lista})\s*\]|\(\s*({lista})\s*\)", lambda m: "".join(f"[D{x}]" for x in re.findall(r"\d+", m[1] or m[2])), texto)
+    texto = re.sub(r"\(\s*\[?D(\d+)\]?\s*\)|(?<![\w\[])D(\d+)(?![\w\]])", lambda m: f"[D{m[1] or m[2]}]" if vale(m[1] or m[2]) else m[0], texto)
+    return texto
+
+
 def virgula(texto: str) -> str:
     """16.3% -> 16,3%. Milhar (1.559) fica como esta."""
     return re.sub(r"(?<![\d.,])(\d+)\.(\d{1,2})(?![\d.])", r"\1,\2", texto)
@@ -171,10 +195,40 @@ def reserva(consultas: list[dict]) -> str:
     return f"{c['metrica']}, {c['periodo']}, em {c['unidade']}. " + "; ".join(linhas) + "."
 
 
+ASSUNTO = {"voos": r"\b(voos?|voou|voaram|aeroporto|decol|pous)", "credito": r"\b(inadimpl|calote|credito|carteira|atraso (curto|de 15))"}
+
+
+def cabe_na_base(pergunta: str) -> str:
+    """Lembrete para quando a IA recusa sem tentar. Vazio se a pergunta cita um nome que a base nao tem."""
+    p = C.plano(pergunta)
+    if nomes_estranhos(pergunta):
+        return ""
+    if re.search(ASSUNTO["voos"], p):
+        tem = "voos realizados, voos atrasados e taxa de atraso, de 2023-01 a 2026-10, por companhia (cia), aeroporto de partida (origem), aeroporto de chegada (destino) e turno"
+    elif re.search(ASSUNTO["credito"], p):
+        tem = "inadimplencia, atraso curto (15 a 90 dias), carteira e valor inadimplente, de 2017-01 a 2026-10, por estado (uf), pessoas ou empresas (cliente) e produto"
+    else:
+        return ""
+    return f"A base tem: {tem}. Se a pergunta cabe nisso, consulte agora. Se ela pede outra coisa, como idade, passageiros, bagagem, preco, cidade ou previsao, recuse de novo."
+
+
+SOBE, DESCE = r"\b(subiu|aumentou|cresceu|piorou)\b", r"\b(caiu|diminuiu|reduziu|recuou|melhorou)\b"
+
+
+def sentido_trocado(texto: str, consultas: list[dict]) -> str:
+    """A frase diz que subiu, mas o resultado caiu, ou o contrario. So vale quando ha uma unica variacao."""
+    linhas = consultas[-1]["linhas"] if consultas else []
+    v = linhas[0].get("variacao") if len(linhas) == 1 else None
+    if not v:
+        return ""
+    errado, certo = (DESCE, "subiu") if v > 0 else (SOBE, "caiu")
+    return certo if re.search(errado, C.plano(texto)) else ""
+
+
 def perguntar(pergunta: str, modelo, con, passos: int = PASSOS) -> Resultado:
     msgs = [{"role": "system", "content": SISTEMA}, {"role": "user", "content": f"Pergunta: {pergunta}"}]
     r = Resultado("", "travada")
-    feitas, lembrou, insistiu = set(), False, False
+    feitas, lembrou, insistiu, tentou, avisou = set(), False, False, False, False
     if estranhos := nomes_estranhos(pergunta):
         msgs[1]["content"] += f"\n(A base não tem dados separados de: {', '.join(estranhos)}. Se a pergunta depende disso, recuse.)"
     inicio = ESQUEMA_DOCS if SOBRE_DOCS.search(C.plano(pergunta)) else ESQUEMA_INICIO
@@ -196,6 +250,8 @@ def perguntar(pergunta: str, modelo, con, passos: int = PASSOS) -> Resultado:
         r.passos.append(a)
         msgs.append({"role": "assistant", "content": json.dumps(a, ensure_ascii=False)})
         acao = a.get("acao")
+        if acao == "consultar":
+            a = anos_inteiros(a, pergunta)
         if acao in ("consultar", "documentos") and json.dumps(a, sort_keys=True) in feitas:
             volta = "Você já fez exatamente isso. Use o resultado acima e responda."
         elif acao == "consultar" and a.get("agrupar") and (a.get("filtros") or {}).get(a["agrupar"]):
@@ -213,15 +269,19 @@ def perguntar(pergunta: str, modelo, con, passos: int = PASSOS) -> Resultado:
             except C.ErroConsulta as e:
                 volta = f"Erro: {e}. Corrija a consulta, ou recuse se a base não tiver isso."
         elif acao == "documentos":
-            volta = mostrar(a.get("busca") or pergunta)
+            # A primeira busca usa a pergunta como foi feita: o resumo da IA perde detalhes. As seguintes usam o texto da IA.
+            volta = mostrar(pergunta if not r.trechos and busca.buscar(pergunta, 1) else a.get("busca") or pergunta)
         elif acao == "recusar" and not insistiu and not r.consultas and not r.trechos and busca.cobre(pergunta):
             insistiu = True
             volta = "Antes de recusar, veja o que há nos documentos. " + mostrar(pergunta)
+        elif acao == "recusar" and not tentou and not r.consultas and not r.trechos and (tem := cabe_na_base(pergunta)):
+            tentou = True
+            volta = tem
         elif acao == "recusar":
             r.texto, r.situacao = a.get("motivo", ""), "recusada"
             return r
         else:
-            texto = a.get("texto", "").strip()
+            texto = citacoes(a.get("texto", "").strip(), len(r.trechos))
             if not r.consultas and not r.trechos:
                 volta = "Você respondeu sem consultar nada. Consulte a base ou os documentos, ou recuse."
             elif ruins := conferir.sem_origem(texto, pergunta, r.consultas, r.trechos):
@@ -229,6 +289,9 @@ def perguntar(pergunta: str, modelo, con, passos: int = PASSOS) -> Resultado:
                 volta = f"Estes números não estão nos resultados: {', '.join(ruins)}. Reescreva só com os números devolvidos, sem fazer contas."
                 if r.correcoes >= 2:
                     break
+            elif r.consultas and not avisou and (certo := sentido_trocado(texto, r.consultas)):
+                avisou = True
+                volta = f"O valor {certo} de um periodo para o outro. Reescreva a frase com o sentido certo, usando so o verbo {certo}."
             elif r.trechos and not r.consultas and not any(int(n) <= len(r.trechos) for n in re.findall(r"\[D(\d+)\]", texto)):
                 volta = "Faltou citar o trecho usado, como [D1]. Reescreva com a citação."
             else:

@@ -1,0 +1,5 @@
+{
+ "modelo": "bge-m3-q8_0.gguf",
+ "dimensao": 1024,
+ "trechos": "33f45ff6fd20907ffa232251c0c68580e273b922367ec3a85db4e3c67967e4ed"
+}

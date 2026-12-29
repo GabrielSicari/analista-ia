@@ -10,6 +10,13 @@ import agente  # noqa: E402
 import busca  # noqa: E402
 import conferir  # noqa: E402
 import consulta as C  # noqa: E402
+import significado  # noqa: E402
+
+
+@pytest.fixture(autouse=True)
+def so_palavras(monkeypatch):
+    """Os testes nao dependem do modelo de significado, que nao vem no repositorio."""
+    monkeypatch.setenv("ANALISTA_BUSCA", "bm25")
 
 
 @pytest.fixture(scope="module")
@@ -183,3 +190,95 @@ def test_nome_que_a_base_nao_conhece(pergunta, nomes):
 
 def test_filtro_aceita_genero(con):
     assert agente.filtros_sem_origem(con, {"metrica": "carteira", "filtros": {"produto": "Imobiliário"}}, "Quanto cresceu a carteira imobiliária?") == []
+
+
+@pytest.mark.parametrize("pergunta,metrica,periodo,antes,esperado", [
+    ("A taxa piorou de 2025 para 2026?", "taxa_atraso_voos", "2026-01", "2025-01", ("2026", "2025")),
+    ("Quantos voos em 2025 contra 2024?", "voos", "2025-01/2025-12", "2024-12", ("2025", "2024")),
+    ("A taxa piorou de janeiro de 2025 para janeiro de 2026?", "taxa_atraso_voos", "2026-01", "2025-01", ("2026-01", "2025-01")),
+    ("Como foi o primeiro semestre de 2025 contra o de 2026?", "voos", "2026-01/2026-06", "2025-01/2025-06", ("2026-01/2026-06", "2025-01/2025-06")),
+    ("E em 03/2025 contra 2024?", "voos", "2025-03", "2024", ("2025-03", "2024")),
+    ("Quantos voos em 2025?", "voos", "2026-10", "", ("2026-10", "")),
+    ("A inadimplência subiu de 2025 para 2026?", "inadimplencia", "2026-10", "2025-10", ("2026-10", "2025-10")),
+])
+def test_so_anos_na_pergunta_compara_anos_inteiros(pergunta, metrica, periodo, antes, esperado):
+    a = agente.anos_inteiros(cons(metrica=metrica, periodo=periodo, comparar_com=antes), pergunta)
+    assert (a["periodo"], a["comparar_com"]) == esperado
+
+
+def test_ano_inteiro_chega_na_consulta(con):
+    m = Roteiro(cons(metrica="taxa_atraso_voos", filtros={"cia": "Latam"}, periodo="2026-01", comparar_com="2025-01"), {"acao": "recusar", "motivo": "x"})
+    q = agente.perguntar("A taxa de atraso da Latam piorou de 2025 para 2026?", m, con).consultas[0]
+    ano = lambda a, b: con.execute(f"select 100.0*sum(atrasados)/sum(voos) from voos where cia='TAM' and mes between '{a}' and '{b}'").fetchone()[0]
+    assert q["linhas"][0]["valor"] == pytest.approx(ano("2026-01", "2026-10"), abs=1e-4) and q["linhas"][0]["antes"] == pytest.approx(ano("2025-01", "2025-12"), abs=1e-4)
+
+
+@pytest.mark.parametrize("texto,certo", [
+    ("Mudou (D1).", "Mudou [D1]."), ("Segundo D2, mudou.", "Segundo [D2], mudou."), ("Mudou ([D1]).", "Mudou [D1]."), ("Mudou [D1, D2].", "Mudou [D1][D2]."),
+    ("Mudou (D1 e D3).", "Mudou [D1][D3]."), ("Mudou [D1].", "Mudou [D1]."), ("Mudou (D7).", "Mudou (D7)."), ("Vitamina D3x e CD1.", "Vitamina D3x e CD1."),
+])
+def test_citacao_em_outros_formatos(texto, certo):
+    assert agente.citacoes(texto, 3) == certo
+
+
+def test_citacao_entre_parenteses_nao_trava(con):
+    m = Roteiro({"acao": "documentos", "busca": "regra de baixa a prejuízo"}, {"acao": "responder", "texto": "A regra mudou (D1)."})
+    r = agente.perguntar("O que mudou?", m, con)
+    assert r.situacao == "respondida" and r.texto == "A regra mudou [D1]."
+
+
+@pytest.fixture
+def vetor_falso(monkeypatch):
+    """Liga a busca por significado com um modelo de mentira, que devolve o vetor de um trecho escolhido."""
+    monkeypatch.delenv("ANALISTA_BUSCA")
+    monkeypatch.setenv("ANALISTA_EMBED_URL", "http://127.0.0.1:1/v1")
+    monkeypatch.setattr(significado, "_falhou", False)
+    significado.notas.cache_clear()
+    yield lambda i: monkeypatch.setattr(significado, "_vetor", lambda texto: significado._matriz()[i])
+    significado.notas.cache_clear()
+
+
+def test_vetores_batem_com_os_trechos():
+    m = significado._matriz()  # reclama se trechos.jsonl mudou depois
+    assert len(m) == len(busca.indice()[0]) and sum(x * x for x in m[0]) == pytest.approx(1, abs=1e-2)
+
+
+def test_combinada_junta_significado_e_palavras(vetor_falso):
+    vetor_falso(5)
+    achados = [t["id"] for t in busca.buscar("baixa a prejuízo", 3)]
+    trechos = busca.indice()[0]
+    assert trechos[5]["id"] in achados and busca.cobre("pergunta que as palavras não cobrem")
+    assert [t["id"] for t in busca.buscar("baixa a prejuízo", 1, modo="significado")] == [trechos[5]["id"]]
+
+
+def test_sem_servidor_de_significado_segue_com_palavras(vetor_falso, capsys):
+    esperado = [t["id"] for t in busca.buscar("baixa a prejuízo", 3, modo="bm25")]
+    assert [t["id"] for t in busca.buscar("baixa a prejuízo", 3)] == esperado and not busca.tem_significado()
+    assert "seguindo so com palavras" in capsys.readouterr().err
+
+
+def test_busca_da_ia_vale_se_a_pergunta_nao_acha_nada(con):
+    assert agente.perguntar("E aí?", Roteiro({"acao": "documentos", "busca": "baixa a prejuízo"}, {"acao": "recusar", "motivo": "x"}), con).trechos
+
+
+def test_primeira_busca_usa_a_pergunta(con):
+    m = Roteiro({"acao": "documentos", "busca": "zzz"}, {"acao": "recusar", "motivo": "x"})
+    assert agente.perguntar("Como o Banco Central define carteira inadimplida?", m, con).trechos
+
+
+def test_recusa_sem_tentar_volta_uma_vez(con):
+    ia = Roteiro({"acao": "recusar", "motivo": "nao tenho"}, cons(metrica="atrasados" if "atrasados" in C.METRICAS else "taxa_atraso_voos", filtros={"cia": "Latam"}, periodo="2026-08"), {"acao": "recusar", "motivo": "fim"})
+    r = agente.perguntar("Quantos voos da Latam chegaram com atraso em agosto de 2026?", ia, con)
+    assert "A base tem" in ia.vistas[1] and r.consultas
+
+
+@pytest.mark.parametrize("pergunta", ["Qual a cotação do dólar hoje?", "Qual a inadimplência em Ribeirão Preto?", "Traduz bom dia para o inglês"])
+def test_recusa_certa_nao_e_questionada(pergunta):
+    assert agente.cabe_na_base(pergunta) == ""
+
+
+@pytest.mark.parametrize("texto,var,certo", [
+    ("A taxa subiu de 7,8% para 5,7%, ou seja, caiu 2,1 pontos", -2.1, "caiu"), ("A taxa caiu 2,1 pontos", -2.1, ""),
+    ("A taxa caiu para 5%", 1.0, "subiu"), ("A taxa subiu 1 ponto", 1.0, "")])
+def test_sentido_da_frase_confere_com_a_conta(texto, var, certo):
+    assert agente.sentido_trocado(texto, [{"linhas": [{"valor": 1, "variacao": var}]}]) == certo

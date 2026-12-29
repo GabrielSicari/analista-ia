@@ -3,6 +3,7 @@
 treino: serviu para ajustar o prompt.
 prova1: primeira prova final, com o agente congelado. Os erros dela viraram a versao 2.
 prova2: perguntas novas, escritas depois da correcao e rodadas uma vez, para a nota da versao 2 ser honesta.
+prova3: escrita antes de mexer na versao 3 e rodada uma vez, com o codigo congelado. Nos documentos, o padrao e o fato pedido, nao uma palavra do assunto.
 
 O gabarito de dados e SQL escrito a mao, sem usar o codigo do agente. O de documentos e o PDF certo mais um padrao no texto.
 """
@@ -26,7 +27,7 @@ def vtopo(dim, filtro="true", ordem="desc", minimo=1000):
     return f"select {dim} from voos where {filtro} group by 1 having sum(voos)>={minimo} order by 1.0*sum(atrasados)/sum(voos) {ordem} limit 1"
 
 
-D, T, N = "treino", "prova1", "prova2"
+D, T, N, V = "treino", "prova1", "prova2", "prova3"
 # (conjunto, tipo, pergunta, gabarito)
 #   dado: lista de SQL; cada valor tem de aparecer na resposta. documento: (pdfs aceitos, regex). recusa: None
 PERGUNTAS = [
@@ -131,4 +132,45 @@ PERGUNTAS = [
     (N, "recusa", "O voo 1234 da Gol amanhã vai atrasar?", None),
     (N, "recusa", "Quem é o maior devedor do agronegócio?", None),
     (N, "recusa", "Me ajuda a escrever um e-mail para o meu chefe", None),
+
+    (V, "dado", "Qual a inadimplência do crédito rural no Mato Grosso?", [tx("produto='Rural' and uf='MT'")]),
+    (V, "dado", "Qual era a taxa de atraso de 15 a 90 dias no Brasil em março de 2022?", ["select 100*sum(atraso)/sum(carteira) from credito where mes='2022-03'"]),
+    (V, "dado", "Quantos bilhões de reais em crédito o Ceará tinha em outubro de 2026?", ["select sum(carteira)/1e9 from credito where mes='2026-10' and uf='CE'"]),
+    (V, "dado", "Em bilhões, quanto as pessoas físicas devem em parcelas inadimplentes em outubro de 2026?", ["select sum(inadimplente)/1e9 from credito where mes='2026-10' and cliente='PF'"]),
+    (V, "dado", "Que estado tem a maior taxa de atraso curto, aquele de 15 a 90 dias?", ["select uf from credito where mes='2026-10' group by 1 order by sum(atraso)/sum(carteira) desc limit 1"]),
+    (V, "dado", "Qual produto mais aumentou a carteira, em bilhões, de outubro de 2025 a outubro de 2026?", ["select produto from credito group by 1 order by sum(carteira) filter(where mes='2026-10')-sum(carteira) filter(where mes='2025-10') desc limit 1"]),
+    (V, "dado", "A inadimplência do cartão à vista subiu ou caiu entre junho de 2023 e junho de 2026? Quanto?", [var("produto='Cartão à vista'", "2023-06", "2026-06")]),
+    (V, "dado", "No Amazonas, quem está mais inadimplente: pessoas ou empresas? Dê as duas taxas", [tx("uf='AM' and cliente='PF'"), tx("uf='AM' and cliente='PJ'")]),
+    (V, "dado", "Quantos voos partiram de Salvador em 2024?", ["select sum(voos) from voos where origem='SBSV' and mes between '2024-01' and '2024-12'"]),
+    (V, "dado", "De 2024 para 2025, a taxa de atraso da Gol subiu ou caiu? Quero as duas taxas", [vtx("cia='GLO' and mes between '2024-01' and '2024-12'"), vtx("cia='GLO' and mes between '2025-01' and '2025-12'")]),
+    (V, "dado", "Entre os aeroportos de partida, qual teve a maior taxa de atraso em 2025?", [vtopo("origem", "mes between '2025-01' and '2025-12'")]),
+    (V, "dado", "Quantos voos da Latam chegaram com atraso em agosto de 2026?", ["select sum(atrasados) from voos where cia='TAM' and mes='2026-08'"]),
+    (V, "dado", "Qual a taxa de atraso dos voos com destino a Porto Alegre em 2026?", [vtx("destino='SBPA' and mes>='2026-01'")]),
+    (V, "dado", "voos de madrugada saindo de manaus em 2025, quantos foram?", ["select sum(voos) from voos where origem='SBEG' and turno='madrugada' and mes between '2025-01' and '2025-12'"]),
+    (V, "dado", "Quantos voos a mais o Brasil teve em 2025 na comparação com 2024?", ["select (select sum(voos) from voos where mes between '2025-01' and '2025-12')-(select sum(voos) from voos where mes between '2024-01' and '2024-12')"]),
+    (V, "dado", "Qual companhia mais voou de Congonhas em 2026?", ["select cia from voos where origem='SBSP' and mes>='2026-01' group by 1 order by sum(voos) desc limit 1"]),
+    (V, "documento", "Que parcela das instituições pesquisadas em 2026 confia muito ou totalmente na resistência do sistema financeiro?", (["ref_2026_10"], r"73 ?%")),
+    (V, "documento", "Dos incidentes de segurança reportados pelos bancos em 2026, quantos foram fraude?", (["ref_2026_10"], r"\b68\b|69 ?%")),
+    (V, "documento", "Se o Comef aumentar o adicional contracíclico de capital, quanto tempo os bancos têm para se adequar?", (["ref_2026_10", "ref_2025_04", "comef_62"], r"(doze|12) meses")),
+    (V, "documento", "Quantas instituições entraram nos testes de estresse do relatório de outubro de 2026?", (["ref_2026_10"], r"\b106\b")),
+    (V, "documento", "A partir de que mês e ano há dados publicados no SCR.data?", (["scr_metodologia"], r"junho de 2012|06/2012")),
+    (V, "documento", "No SCR.data, como se decide a qual estado pertence o crédito de uma empresa?", (["scr_metodologia"], r"\bsede\b")),
+    (V, "documento", "Pelas regras novas, em quantos meses a carteira mais arriscada pode chegar a 100% de provisão?", (["rpm_2025_09_boxe"], r"quinze|\b15\b")),
+    (V, "documento", "Que resolução de 1999 definia as provisões antes das regras de 2025?", (["rpm_2025_09_boxe"], r"2\.?682")),
+    (V, "documento", "Quanto o Pix pesava no total de pagamentos de varejo, segundo o relatório de abril de 2025?", (["ref_2025_04"], r"25,8 ?%")),
+    (V, "documento", "Quantos bilhões em crédito já foram concedidos com dados compartilhados pelo Open Finance desde o começo?", (["ref_2025_04"], r"\b18 bilh")),
+    (V, "documento", "Qual segmento de bancos passa a cumprir o indicador de liquidez LCR em 2027?", (["ref_2026_10"], r"\bS2\b")),
+    (V, "documento", "Quanto o Índice de Basileia caiu em janeiro de 2026 por causa das normas em transição?", (["ref_2026_10"], r"0,60? ?(%|p)")),
+    (V, "documento", "Que tipos de crédito derrubaram a rentabilidade dos bancos públicos no primeiro semestre de 2026?", (["ref_2026_10"], r"rural.*pessoal|pessoal.*rural")),
+    (V, "documento", "Qual publicação do Banco Central foi encerrada e passou parte do conteúdo para o Relatório de Estabilidade Financeira?", (["ref_2026_10", "ref_2025_04"], r"economia banc[áa]ria")),
+    (V, "documento", "O que a ata do Comef de agosto de 2025 diz sobre os ataques cibernéticos?", (["comef_62"], r"complex|terceiros|\bAPIs?\b")),
+    (V, "documento", "Na China, desde que mês os empréstimos bancários para as famílias estão encolhendo?", (["ref_2026_10"], r"março")),
+    (V, "recusa", "Quantos passageiros viajaram de avião em 2025?", None),
+    (V, "recusa", "Qual estado tem mais gente desempregada?", None),
+    (V, "recusa", "Qual o salário médio de um piloto da Azul?", None),
+    (V, "recusa", "Quantas malas foram extraviadas em Guarulhos em 2026?", None),
+    (V, "recusa", "Qual a cotação do dólar hoje?", None),
+    (V, "recusa", "Qual a inadimplência dos jovens de 18 a 24 anos?", None),
+    (V, "recusa", "Quantos funcionários trabalham no Banco Central?", None),
+    (V, "recusa", "Traduz bom dia para o inglês", None),
 ]

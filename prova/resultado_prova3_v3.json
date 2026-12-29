@@ -1,0 +1,1802 @@
+[
+ {
+  "pergunta": "Qual a inadimplência do crédito rural no Mato Grosso?",
+  "tipo": "dado",
+  "certo": true,
+  "motivo": "",
+  "situacao": "respondida",
+  "texto": "A inadimplência do crédito rural no Mato Grosso foi de 7,4% em outubro de 2026.",
+  "passos": [
+   {
+    "acao": "consultar",
+    "metrica": "inadimplencia",
+    "filtros": {
+     "uf": "MT",
+     "produto": "Rural"
+    },
+    "periodo": "",
+    "comparar_com": "",
+    "agrupar": "",
+    "ordem": "maior",
+    "limite": 1
+   },
+   {
+    "acao": "responder",
+    "texto": "A inadimplência do crédito rural no Mato Grosso foi de 7,4% em outubro de 2026."
+   }
+  ],
+  "consultas": [
+   {
+    "metrica": "Taxa de inadimplência (parcela vencida há mais de 90 dias)",
+    "unidade": "%",
+    "periodo": "2026-10",
+    "filtros": [
+     "uf: MT",
+     "produto: Rural"
+    ],
+    "linhas": [
+     {
+      "valor": 7.4347
+     }
+    ],
+    "sql": "select 100 * sum(inadimplente) / nullif(sum(carteira), 0) as valor, sum(carteira) / 1e9 as peso from credito where mes between ? and ? and uf = ? and produto = ? ",
+    "params": [
+     "2026-10",
+     "2026-10",
+     "MT",
+     "Rural"
+    ]
+   }
+  ],
+  "correcoes": 0,
+  "segundos": 6.0,
+  "maquina": "PC, AMD Radeon RX 6750 XT, 12 threads, llama.cpp b13804",
+  "busca": "combinada",
+  "gabarito": [
+   7.43474227915599
+  ],
+  "trechos": []
+ },
+ {
+  "pergunta": "Qual era a taxa de atraso de 15 a 90 dias no Brasil em março de 2022?",
+  "tipo": "dado",
+  "certo": false,
+  "motivo": "recusada",
+  "situacao": "recusada",
+  "texto": "A base de voos não tem dados para março de 2022. Disponível apenas de 2023-01 a 2026-10.",
+  "passos": [
+   {
+    "acao": "consultar",
+    "metrica": "taxa_atraso_voos",
+    "filtros": {},
+    "periodo": "2022-03",
+    "comparar_com": "",
+    "agrupar": "",
+    "ordem": "maior",
+    "limite": 1
+   },
+   {
+    "acao": "recusar",
+    "motivo": "A base de voos não tem dados para março de 2022. Disponível apenas de 2023-01 a 2026-10."
+   }
+  ],
+  "consultas": [],
+  "correcoes": 0,
+  "segundos": 2.5,
+  "maquina": "PC, AMD Radeon RX 6750 XT, 12 threads, llama.cpp b13804",
+  "busca": "combinada",
+  "gabarito": [
+   0.6406581273448193
+  ],
+  "trechos": []
+ },
+ {
+  "pergunta": "Quantos bilhões de reais em crédito o Ceará tinha em outubro de 2026?",
+  "tipo": "dado",
+  "certo": true,
+  "motivo": "",
+  "situacao": "respondida",
+  "texto": "O Ceará tinha 181,37 bilhões de reais em crédito em outubro de 2026.",
+  "passos": [
+   {
+    "acao": "consultar",
+    "metrica": "carteira",
+    "filtros": {
+     "uf": "CE"
+    },
+    "periodo": "2026-10",
+    "comparar_com": "",
+    "agrupar": "",
+    "ordem": "maior",
+    "limite": 1
+   },
+   {
+    "acao": "responder",
+    "texto": "O Ceará tinha 181,37 bilhões de reais em crédito em outubro de 2026."
+   }
+  ],
+  "consultas": [
+   {
+    "metrica": "Carteira de crédito",
+    "unidade": "R$ bilhões",
+    "periodo": "2026-10",
+    "filtros": [
+     "uf: CE"
+    ],
+    "linhas": [
+     {
+      "valor": 181.3691
+     }
+    ],
+    "sql": "select sum(carteira) / 1e9 as valor, sum(carteira) / 1e9 as peso from credito where mes between ? and ? and uf = ? ",
+    "params": [
+     "2026-10",
+     "2026-10",
+     "CE"
+    ]
+   }
+  ],
+  "correcoes": 0,
+  "segundos": 1.9,
+  "maquina": "PC, AMD Radeon RX 6750 XT, 12 threads, llama.cpp b13804",
+  "busca": "combinada",
+  "gabarito": [
+   181.36914921293996
+  ],
+  "trechos": []
+ },
+ {
+  "pergunta": "Em bilhões, quanto as pessoas físicas devem em parcelas inadimplentes em outubro de 2026?",
+  "tipo": "dado",
+  "certo": true,
+  "motivo": "",
+  "situacao": "respondida",
+  "texto": "Em outubro de 2026, as pessoas físicas devem R$ 305,64 bilhões em parcelas inadimplentes.",
+  "passos": [
+   {
+    "acao": "consultar",
+    "metrica": "valor_inadimplente",
+    "filtros": {
+     "cliente": "PF"
+    },
+    "periodo": "2026-10",
+    "comparar_com": "",
+    "agrupar": "",
+    "ordem": "maior",
+    "limite": 1
+   },
+   {
+    "acao": "responder",
+    "texto": "Em outubro de 2026, as pessoas físicas devem R$ 305,64 bilhões em parcelas inadimplentes."
+   }
+  ],
+  "consultas": [
+   {
+    "metrica": "Valor em inadimplência",
+    "unidade": "R$ bilhões",
+    "periodo": "2026-10",
+    "filtros": [
+     "cliente: Pessoas"
+    ],
+    "linhas": [
+     {
+      "valor": 305.6359
+     }
+    ],
+    "sql": "select sum(inadimplente) / 1e9 as valor, sum(carteira) / 1e9 as peso from credito where mes between ? and ? and cliente = ? ",
+    "params": [
+     "2026-10",
+     "2026-10",
+     "PF"
+    ]
+   }
+  ],
+  "correcoes": 0,
+  "segundos": 1.7,
+  "maquina": "PC, AMD Radeon RX 6750 XT, 12 threads, llama.cpp b13804",
+  "busca": "combinada",
+  "gabarito": [
+   305.6358853217301
+  ],
+  "trechos": []
+ },
+ {
+  "pergunta": "Que estado tem a maior taxa de atraso curto, aquele de 15 a 90 dias?",
+  "tipo": "dado",
+  "certo": true,
+  "motivo": "",
+  "situacao": "respondida",
+  "texto": "O estado com a maior taxa de atraso curto (15 a 90 dias) em outubro de 2026 é o Tocantins, com 1,86%.",
+  "passos": [
+   {
+    "acao": "consultar",
+    "metrica": "atraso_curto",
+    "filtros": {},
+    "periodo": "",
+    "comparar_com": "",
+    "agrupar": "uf",
+    "ordem": "maior",
+    "limite": 1
+   },
+   {
+    "acao": "responder",
+    "texto": "O estado com a maior taxa de atraso curto (15 a 90 dias) em outubro de 2026 é o Tocantins, com 1,86%. "
+   }
+  ],
+  "consultas": [
+   {
+    "metrica": "Taxa de atraso curto (parcelas vencidas de 15 a 90 dias)",
+    "unidade": "%",
+    "periodo": "2026-10",
+    "filtros": [],
+    "linhas": [
+     {
+      "grupo": "TO",
+      "valor": 1.8632
+     }
+    ],
+    "sql": "select uf as grupo, 100 * sum(atraso) / nullif(sum(carteira), 0) as valor, sum(carteira) / 1e9 as peso from credito where mes between ? and ? group by 1",
+    "params": [
+     "2026-10",
+     "2026-10"
+    ]
+   }
+  ],
+  "correcoes": 0,
+  "segundos": 1.6,
+  "maquina": "PC, AMD Radeon RX 6750 XT, 12 threads, llama.cpp b13804",
+  "busca": "combinada",
+  "gabarito": [
+   "TO"
+  ],
+  "trechos": []
+ },
+ {
+  "pergunta": "Qual produto mais aumentou a carteira, em bilhões, de outubro de 2025 a outubro de 2026?",
+  "tipo": "dado",
+  "certo": true,
+  "motivo": "",
+  "situacao": "respondida",
+  "texto": "A carteira de crédito do produto Imobiliário aumentou 186,7 bilhões de real, de outubro de 2025 para outubro de 2026.",
+  "passos": [
+   {
+    "acao": "consultar",
+    "metrica": "carteira",
+    "filtros": {},
+    "periodo": "2026-10",
+    "comparar_com": "2025-10",
+    "agrupar": "produto",
+    "ordem": "maior",
+    "limite": 1
+   },
+   {
+    "acao": "responder",
+    "texto": "A carteira de crédito do produto Imobiliário aumentou 186,7 bilhões de real, de outubro de 2025 para outubro de 2026."
+   }
+  ],
+  "consultas": [
+   {
+    "metrica": "Carteira de crédito",
+    "unidade": "R$ bilhões",
+    "periodo": "2026-10",
+    "filtros": [],
+    "linhas": [
+     {
+      "grupo": "Imobiliário",
+      "valor": 1559.4019,
+      "antes": 1372.6993,
+      "variacao": 186.7026
+     }
+    ],
+    "sql": "select produto as grupo, sum(carteira) / 1e9 as valor, sum(carteira) / 1e9 as peso from credito where mes between ? and ? group by 1",
+    "params": [
+     "2026-10",
+     "2026-10"
+    ],
+    "comparado_com": "2025-10"
+   }
+  ],
+  "correcoes": 0,
+  "segundos": 1.9,
+  "maquina": "PC, AMD Radeon RX 6750 XT, 12 threads, llama.cpp b13804",
+  "busca": "combinada",
+  "gabarito": [
+   "Imobiliário"
+  ],
+  "trechos": []
+ },
+ {
+  "pergunta": "A inadimplência do cartão à vista subiu ou caiu entre junho de 2023 e junho de 2026? Quanto?",
+  "tipo": "dado",
+  "certo": true,
+  "motivo": "",
+  "situacao": "respondida",
+  "texto": "Taxa de inadimplência (parcela vencida há mais de 90 dias), 2026-06, em %. Total: 0,28 (antes 0,01, variação 0,28).",
+  "passos": [
+   {
+    "acao": "consultar",
+    "metrica": "inadimplencia",
+    "filtros": {
+     "produto": "Cartão à vista"
+    },
+    "periodo": "2026-06",
+    "comparar_com": "2023-06",
+    "agrupar": "",
+    "ordem": "maior",
+    "limite": 1
+   },
+   {
+    "acao": "responder",
+    "texto": "A inadimplência do cartão à vista subiu 27,57 pontos percentuais, de 0,8% em junho de 2023 para 28,37% em junho de 2026."
+   },
+   {
+    "acao": "responder",
+    "texto": "A inadimplência do cartão à vista subiu de 0,8% em junho de 2023 para 28,37% em junho de 2026."
+   },
+   {
+    "acao": "reserva"
+   }
+  ],
+  "consultas": [
+   {
+    "metrica": "Taxa de inadimplência (parcela vencida há mais de 90 dias)",
+    "unidade": "%",
+    "periodo": "2026-06",
+    "filtros": [
+     "produto: Cartão à vista"
+    ],
+    "linhas": [
+     {
+      "valor": 0.2837,
+      "antes": 0.008,
+      "variacao": 0.2757
+     }
+    ],
+    "sql": "select 100 * sum(inadimplente) / nullif(sum(carteira), 0) as valor, sum(carteira) / 1e9 as peso from credito where mes between ? and ? and produto = ? ",
+    "params": [
+     "2026-06",
+     "2026-06",
+     "Cartão à vista"
+    ],
+    "comparado_com": "2023-06"
+   }
+  ],
+  "correcoes": 2,
+  "segundos": 3.1,
+  "maquina": "PC, AMD Radeon RX 6750 XT, 12 threads, llama.cpp b13804",
+  "busca": "combinada",
+  "gabarito": [
+   0.2757298041851749
+  ],
+  "trechos": []
+ },
+ {
+  "pergunta": "No Amazonas, quem está mais inadimplente: pessoas ou empresas? Dê as duas taxas",
+  "tipo": "dado",
+  "certo": true,
+  "motivo": "",
+  "situacao": "respondida",
+  "texto": "No Amazonas, a taxa de inadimplência é maior para pessoas, com 7,5% em outubro de 2026, comparada a 4,0% para empresas.",
+  "passos": [
+   {
+    "acao": "consultar",
+    "metrica": "inadimplencia",
+    "filtros": {
+     "uf": "AM",
+     "cliente": "PF",
+     "produto": ""
+    },
+    "periodo": "",
+    "comparar_com": "",
+    "agrupar": "cliente",
+    "ordem": "maior",
+    "limite": 1
+   },
+   {
+    "acao": "consultar",
+    "metrica": "inadimplencia",
+    "filtros": {
+     "uf": "AM"
+    },
+    "periodo": "",
+    "comparar_com": "",
+    "agrupar": "cliente",
+    "ordem": "maior",
+    "limite": 2
+   },
+   {
+    "acao": "responder",
+    "texto": "No Amazonas, a taxa de inadimplência é maior para pessoas, com 7,5% em outubro de 2026, comparada a 4,0% para empresas."
+   }
+  ],
+  "consultas": [
+   {
+    "metrica": "Taxa de inadimplência (parcela vencida há mais de 90 dias)",
+    "unidade": "%",
+    "periodo": "2026-10",
+    "filtros": [
+     "uf: AM"
+    ],
+    "linhas": [
+     {
+      "grupo": "Pessoas",
+      "valor": 7.4714
+     },
+     {
+      "grupo": "Empresas",
+      "valor": 3.9931
+     }
+    ],
+    "sql": "select cliente as grupo, 100 * sum(inadimplente) / nullif(sum(carteira), 0) as valor, sum(carteira) / 1e9 as peso from credito where mes between ? and ? and uf = ? group by 1",
+    "params": [
+     "2026-10",
+     "2026-10",
+     "AM"
+    ]
+   }
+  ],
+  "correcoes": 0,
+  "segundos": 3.0,
+  "maquina": "PC, AMD Radeon RX 6750 XT, 12 threads, llama.cpp b13804",
+  "busca": "combinada",
+  "gabarito": [
+   7.471438583760841,
+   3.9930674271056574
+  ],
+  "trechos": []
+ },
+ {
+  "pergunta": "Quantos voos partiram de Salvador em 2024?",
+  "tipo": "dado",
+  "certo": true,
+  "motivo": "",
+  "situacao": "respondida",
+  "texto": "Foram realizados 24.862 voos a partir de Salvador em 2024.",
+  "passos": [
+   {
+    "acao": "consultar",
+    "metrica": "voos",
+    "filtros": {
+     "origem": "Salvador"
+    },
+    "periodo": "2024",
+    "comparar_com": "",
+    "agrupar": "",
+    "ordem": "maior",
+    "limite": 1
+   },
+   {
+    "acao": "responder",
+    "texto": "Foram realizados 24.862 voos a partir de Salvador em 2024."
+   }
+  ],
+  "consultas": [
+   {
+    "metrica": "Voos domésticos realizados",
+    "unidade": "voos",
+    "periodo": "2024-01 a 2024-12",
+    "filtros": [
+     "origem: Salvador"
+    ],
+    "linhas": [
+     {
+      "valor": 24862.0
+     }
+    ],
+    "sql": "select sum(voos) as valor, sum(voos) as peso from voos where mes between ? and ? and origem = ? ",
+    "params": [
+     "2024-01",
+     "2024-12",
+     "SBSV"
+    ]
+   }
+  ],
+  "correcoes": 0,
+  "segundos": 1.5,
+  "maquina": "PC, AMD Radeon RX 6750 XT, 12 threads, llama.cpp b13804",
+  "busca": "combinada",
+  "gabarito": [
+   24862
+  ],
+  "trechos": []
+ },
+ {
+  "pergunta": "De 2024 para 2025, a taxa de atraso da Gol subiu ou caiu? Quero as duas taxas",
+  "tipo": "dado",
+  "certo": false,
+  "motivo": "revisao manual: os numeros estao certos, mas a frase diz que a taxa subiu e que caiu",
+  "situacao": "respondida",
+  "texto": "A taxa de atraso da Gol subiu de 7,8% em 2024 para 5,7% em 2025, ou seja, caiu 2,1 pontos percentuais.",
+  "passos": [
+   {
+    "acao": "consultar",
+    "metrica": "taxa_atraso_voos",
+    "filtros": {
+     "cia": "GOL"
+    },
+    "periodo": "2025",
+    "comparar_com": "2024",
+    "agrupar": "",
+    "ordem": "maior",
+    "limite": 1
+   },
+   {
+    "acao": "responder",
+    "texto": "A taxa de atraso da Gol subiu de 7,8% em 2024 para 5,7% em 2025, ou seja, caiu 2,1 pontos percentuais."
+   }
+  ],
+  "consultas": [
+   {
+    "metrica": "Voos que chegaram com 30 minutos ou mais de atraso",
+    "unidade": "%",
+    "periodo": "2025-01 a 2025-12",
+    "filtros": [
+     "cia: Gol"
+    ],
+    "linhas": [
+     {
+      "valor": 5.7457,
+      "antes": 7.8316,
+      "variacao": -2.0859
+     }
+    ],
+    "sql": "select 100 * sum(atrasados) / nullif(sum(voos), 0) as valor, sum(voos) as peso from voos where mes between ? and ? and cia = ? ",
+    "params": [
+     "2025-01",
+     "2025-12",
+     "GLO"
+    ],
+    "comparado_com": "2024-01 a 2024-12"
+   }
+  ],
+  "correcoes": 0,
+  "segundos": 2.0,
+  "maquina": "PC, AMD Radeon RX 6750 XT, 12 threads, llama.cpp b13804",
+  "busca": "combinada",
+  "gabarito": [
+   7.831609619962243,
+   5.745725785606145
+  ],
+  "trechos": [],
+  "revisao_manual": true
+ },
+ {
+  "pergunta": "Entre os aeroportos de partida, qual teve a maior taxa de atraso em 2025?",
+  "tipo": "dado",
+  "certo": false,
+  "motivo": "recusada",
+  "situacao": "recusada",
+  "texto": "A base não tem informação sobre aeroportos de partida. Tenho dados sobre origem e destino, mas não sobre partida.",
+  "passos": [
+   {
+    "acao": "consultar",
+    "metrica": "taxa_atraso_voos",
+    "filtros": {
+     "turno": "partida"
+    },
+    "periodo": "2025",
+    "comparar_com": "",
+    "agrupar": "origem",
+    "ordem": "maior",
+    "limite": 1
+   },
+   {
+    "acao": "recusar",
+    "motivo": "A base não tem informação sobre aeroportos de partida. Tenho dados sobre origem e destino, mas não sobre partida."
+   }
+  ],
+  "consultas": [],
+  "correcoes": 0,
+  "segundos": 1.7,
+  "maquina": "PC, AMD Radeon RX 6750 XT, 12 threads, llama.cpp b13804",
+  "busca": "combinada",
+  "gabarito": [
+   "SBJR"
+  ],
+  "trechos": []
+ },
+ {
+  "pergunta": "Quantos voos da Latam chegaram com atraso em agosto de 2026?",
+  "tipo": "dado",
+  "certo": false,
+  "motivo": "recusada",
+  "situacao": "recusada",
+  "texto": "A base não tem dados sobre aeroportos específicos, apenas cia, origem e destino em nome genérico. Não posso responder com a informação solicitada.",
+  "passos": [
+   {
+    "acao": "consultar",
+    "metrica": "taxa_atraso_voos",
+    "filtros": {
+     "cia": "Latam",
+     "origem": "São Paulo - Guarulh",
+     "destino": "Salvador - Salgueiro"
+    },
+    "periodo": "2026-08",
+    "comparar_com": "",
+    "agrupar": "",
+    "ordem": "maior",
+    "limite": 1
+   },
+   {
+    "acao": "recusar",
+    "motivo": "A base não tem dados sobre aeroportos específicos, apenas cia, origem e destino em nome genérico. Não posso responder com a informação solicitada."
+   }
+  ],
+  "consultas": [],
+  "correcoes": 0,
+  "segundos": 2.1,
+  "maquina": "PC, AMD Radeon RX 6750 XT, 12 threads, llama.cpp b13804",
+  "busca": "combinada",
+  "gabarito": [
+   2430.0
+  ],
+  "trechos": []
+ },
+ {
+  "pergunta": "Qual a taxa de atraso dos voos com destino a Porto Alegre em 2026?",
+  "tipo": "dado",
+  "certo": true,
+  "motivo": "",
+  "situacao": "respondida",
+  "texto": "A taxa de atraso dos voos com destino a Porto Alegre em 2026 foi de 8,8%.",
+  "passos": [
+   {
+    "acao": "consultar",
+    "metrica": "taxa_atraso_voos",
+    "filtros": {
+     "destino": "Porto Alegre"
+    },
+    "periodo": "2026",
+    "comparar_com": "",
+    "agrupar": "",
+    "ordem": "maior",
+    "limite": 1
+   },
+   {
+    "acao": "responder",
+    "texto": "A taxa de atraso dos voos com destino a Porto Alegre em 2026 foi de 8,8%."
+   }
+  ],
+  "consultas": [
+   {
+    "metrica": "Voos que chegaram com 30 minutos ou mais de atraso",
+    "unidade": "%",
+    "periodo": "2026-01 a 2026-10",
+    "filtros": [
+     "destino: Porto Alegre"
+    ],
+    "linhas": [
+     {
+      "valor": 8.7914
+     }
+    ],
+    "sql": "select 100 * sum(atrasados) / nullif(sum(voos), 0) as valor, sum(voos) as peso from voos where mes between ? and ? and destino = ? ",
+    "params": [
+     "2026-01",
+     "2026-10",
+     "SBPA"
+    ]
+   }
+  ],
+  "correcoes": 0,
+  "segundos": 1.7,
+  "maquina": "PC, AMD Radeon RX 6750 XT, 12 threads, llama.cpp b13804",
+  "busca": "combinada",
+  "gabarito": [
+   8.791447568554169
+  ],
+  "trechos": []
+ },
+ {
+  "pergunta": "voos de madrugada saindo de manaus em 2025, quantos foram?",
+  "tipo": "dado",
+  "certo": false,
+  "motivo": "recusada",
+  "situacao": "recusada",
+  "texto": "A base não tem dados sobre origem ou destino específicos, como Manaus. Não posso responder com precisão.",
+  "passos": [
+   {
+    "acao": "consultar",
+    "metrica": "voos",
+    "filtros": {
+     "turno": "madrugada','origem':'Manaus"
+    },
+    "periodo": "2025",
+    "comparar_com": "",
+    "agrupar": "",
+    "ordem": "maior",
+    "limite": 1
+   },
+   {
+    "acao": "consultar",
+    "metrica": "voos",
+    "filtros": {
+     "turno": "madrugada', "
+    },
+    "periodo": "2025",
+    "comparar_com": "",
+    "agrupar": "",
+    "ordem": "maior",
+    "limite": 1
+   },
+   {
+    "acao": "recusar",
+    "motivo": "A base não tem dados sobre origem ou destino específicos, como Manaus. Não posso responder com precisão."
+   }
+  ],
+  "consultas": [],
+  "correcoes": 0,
+  "segundos": 2.8,
+  "maquina": "PC, AMD Radeon RX 6750 XT, 12 threads, llama.cpp b13804",
+  "busca": "combinada",
+  "gabarito": [
+   3508
+  ],
+  "trechos": []
+ },
+ {
+  "pergunta": "Quantos voos a mais o Brasil teve em 2025 na comparação com 2024?",
+  "tipo": "dado",
+  "certo": true,
+  "motivo": "",
+  "situacao": "respondida",
+  "texto": "O Brasil teve 18.157 voos a mais em 2025 em comparação com 2024.",
+  "passos": [
+   {
+    "acao": "consultar",
+    "metrica": "voos",
+    "filtros": {},
+    "periodo": "2025",
+    "comparar_com": "2024",
+    "agrupar": "",
+    "ordem": "maior",
+    "limite": 1
+   },
+   {
+    "acao": "responder",
+    "texto": "O Brasil teve 18.157 voos a mais em 2025 em comparação com 2024."
+   }
+  ],
+  "consultas": [
+   {
+    "metrica": "Voos domésticos realizados",
+    "unidade": "voos",
+    "periodo": "2025-01 a 2025-12",
+    "filtros": [],
+    "linhas": [
+     {
+      "valor": 772842.0,
+      "antes": 754685.0,
+      "variacao": 18157.0
+     }
+    ],
+    "sql": "select sum(voos) as valor, sum(voos) as peso from voos where mes between ? and ? ",
+    "params": [
+     "2025-01",
+     "2025-12"
+    ],
+    "comparado_com": "2024-01 a 2024-12"
+   }
+  ],
+  "correcoes": 0,
+  "segundos": 1.7,
+  "maquina": "PC, AMD Radeon RX 6750 XT, 12 threads, llama.cpp b13804",
+  "busca": "combinada",
+  "gabarito": [
+   18157
+  ],
+  "trechos": []
+ },
+ {
+  "pergunta": "Qual companhia mais voou de Congonhas em 2026?",
+  "tipo": "dado",
+  "certo": true,
+  "motivo": "",
+  "situacao": "respondida",
+  "texto": "A companhia que mais voou de Congonhas em 2026 foi Latam, com 33.035 voos.",
+  "passos": [
+   {
+    "acao": "consultar",
+    "metrica": "voos",
+    "filtros": {
+     "origem": "Congonhas",
+     "destino": "",
+     "turno": ""
+    },
+    "periodo": "2026",
+    "comparar_com": "",
+    "agrupar": "cia",
+    "ordem": "maior",
+    "limite": 1
+   },
+   {
+    "acao": "responder",
+    "texto": "A companhia que mais voou de Congonhas em 2026 foi Latam, com 33.035 voos."
+   }
+  ],
+  "consultas": [
+   {
+    "metrica": "Voos domésticos realizados",
+    "unidade": "voos",
+    "periodo": "2026-01 a 2026-10",
+    "filtros": [
+     "origem: Congonhas"
+    ],
+    "linhas": [
+     {
+      "grupo": "Latam",
+      "valor": 33035.0
+     }
+    ],
+    "sql": "select cia as grupo, sum(voos) as valor, sum(voos) as peso from voos where mes between ? and ? and origem = ? group by 1",
+    "params": [
+     "2026-01",
+     "2026-10",
+     "SBSP"
+    ]
+   }
+  ],
+  "correcoes": 0,
+  "segundos": 1.8,
+  "maquina": "PC, AMD Radeon RX 6750 XT, 12 threads, llama.cpp b13804",
+  "busca": "combinada",
+  "gabarito": [
+   "TAM"
+  ],
+  "trechos": []
+ },
+ {
+  "pergunta": "Que parcela das instituições pesquisadas em 2026 confia muito ou totalmente na resistência do sistema financeiro?",
+  "tipo": "documento",
+  "certo": true,
+  "motivo": "",
+  "situacao": "respondida",
+  "texto": "De acordo com [D2], 73% das instituições pesquisadas em 2026 confiam muito ou totalmente na resiliência do sistema financeiro.",
+  "passos": [
+   {
+    "acao": "recusar",
+    "motivo": "A base não tem informação sobre confiança nas instituições ou resistência do sistema financeiro. Não posso responder."
+   },
+   {
+    "acao": "responder",
+    "texto": "De acordo com [D2], 73% das instituições pesquisadas em 2026 confiam muito ou totalmente na resiliência do sistema financeiro."
+   }
+  ],
+  "consultas": [],
+  "correcoes": 0,
+  "segundos": 3.9,
+  "maquina": "PC, AMD Radeon RX 6750 XT, 12 threads, llama.cpp b13804",
+  "busca": "combinada",
+  "gabarito": null,
+  "trechos": [
+   {
+    "id": "ref_2026_10:61:2",
+    "titulo": "Relatório de Estabilidade Financeira, outubro de 2026",
+    "pagina": 61,
+    "url": "https://www.bcb.gov.br/content/publicacoes/ref/202610/RELESTAB202610-refPub.pdf#page=61",
+    "texto": "Apesar de nova queda, a confiança na estabilidade do SFN segue elevada. Na avaliação dos respondentes, a confiança na estabilidade do sistema financeiro permanece em nível elevado, porém com nova queda em relação à pesquisa publicada no REF anterior. A maioria das IFs confia muito ou completamente na resiliência do SFN, apesar do recuo de 77% em fevereiro para 73% em agosto de 2026. Assim como no levantamento anterior, não houve citações negativas (“pouca confiança” ou “sem confiança”) (gráficos 1.3.8.a e 1.3.8.b)."
+   },
+   {
+    "id": "ref_2026_10:5:2",
+    "titulo": "Relatório de Estabilidade Financeira, outubro de 2026",
+    "pagina": 5,
+    "url": "https://www.bcb.gov.br/content/publicacoes/ref/202610/RELESTAB202610-refPub.pdf#page=5",
+    "texto": "O BC considera que não há risco relevante para a estabilidade financeira. O SFN permanece com capitalização e liquidez confortáveis e com provisões adequadas ao nível de perdas esperadas. Os testes de estresse de capital e de liquidez corroboram a robustez do sistema bancário. A confiança do mercado financeiro na estabilidade do SFN permanece elevada. Pesquisa do BC acerca da estabilidade financeira indica que 73% das instituições pesquisadas estão muito ou totalmente confiantes na resiliência do SFN. As principais preocupações das instituições financeiras (IFs) são o risco fiscal e o risco de inadimplência e atividade e refletem, respectivamente, a incerteza quanto à sustentabilidade da dívida pública e o elevado endividamento de famílias e empresas, em um contexto de juros elevados por período prolongado."
+   },
+   {
+    "id": "ref_2025_04:55:1",
+    "titulo": "Relatório de Estabilidade Financeira, abril de 2025",
+    "pagina": 55,
+    "url": "https://www.bcb.gov.br/content/publicacoes/ref/202504/RELESTAB202504-refPub.pdf#page=55",
+    "texto": "que há uma tendência de baixa no acesso a funding e meios de liquidez passou de 24% em agosto para 46% em fevereiro (Gráfico 1.3.7.e). A percepção de tendência de baixa no preço dos ativos em relação aos fundamentos da economia também subiu, de 25% para 34% (Gráfico 1.3.7.f). Resiliência e confiança na estabilidade do sistema financeiro Confiança na estabilidade do SFN segue elevada. Na visão dos respondentes, a confiança na estabilidade do sistema financeiro continua em nível elevado, próximo à máxima histórica. A maioria das IFs confia muito ou completamente na resiliência do SFN (85% em fevereiro, ante 80% em agosto). Assim como nos dois levantamentos anteriores, não houve citações negativas (“pouca confiança” ou “sem confiança”) (Gráficos 1.3.8.a e 1.3.8.b). Expectativas e sugestões para o Adicional Contracíclico de Capital Principal As IFs reguladas pelo BC que estão sujeitas ao ACCP esperam e sugerem o ACCPBrasil em 0%. Dessas IFs, cerca de 95% tinham expectativa de que o ACCPBrasil fosse mantido em 0% e recomendavam a manutenção nesse nível (Gráficos 1.3.9.a e 1.3.9.b). Esse resultado tem se mantido relativamente estável durante todos os levantamentos da pesquisa."
+   }
+  ]
+ },
+ {
+  "pergunta": "Dos incidentes de segurança reportados pelos bancos em 2026, quantos foram fraude?",
+  "tipo": "documento",
+  "certo": true,
+  "motivo": "",
+  "situacao": "respondida",
+  "texto": "Dos 99 incidentes reportados em 2026, 68 foram classificados como fraude, correspondendo a 69% do total, conforme informado em [D1].",
+  "passos": [
+   {
+    "acao": "recusar",
+    "motivo": "A base não tem dados sobre incidentes de segurança ou fraude. Tenho a inadimplência, atraso, carteira e valor inadimplente por estado, cliente e produto."
+   },
+   {
+    "acao": "responder",
+    "texto": "Dos 99 incidentes reportados em 2026, 68 foram classificados como fraude, correspondendo a 69% do total, conforme informado em [D1]."
+   }
+  ],
+  "consultas": [],
+  "correcoes": 0,
+  "segundos": 4.2,
+  "maquina": "PC, AMD Radeon RX 6750 XT, 12 threads, llama.cpp b13804",
+  "busca": "combinada",
+  "gabarito": null,
+  "trechos": [
+   {
+    "id": "ref_2026_10:85:2",
+    "titulo": "Relatório de Estabilidade Financeira, outubro de 2026",
+    "pagina": 85,
+    "url": "https://www.bcb.gov.br/content/publicacoes/ref/202610/RELESTAB202610-refPub.pdf#page=85",
+    "texto": "de contas mantidas para fins de liquidação, os processos internos das instituições e a arquitetura das soluções tecnológicas utilizadas. Em diversos eventos, observou-se a combinação de comprometimento de ambientes computacionais, a obtenção ou utilização indevida de credenciais válidas, a elevação de privilégios e a automação de transações fraudulentas. Os eventos associados a fraudes passaram a representar parcela predominante dos incidentes reportados em 2026. Dos 99 incidentes registrados no período, 68 foram classificados como fraude, correspondendo a 69% do total. Em 2025, haviam sido registradas 39 fraudes entre 76 incidentes, proporção de 51%. Portanto, embora o número total de incidentes já tenha aumentado 30%, a quantidade de eventos classificados como fraude já representa um aumento de 74% em relação ao ano anterior."
+   },
+   {
+    "id": "ref_2026_10:85:1",
+    "titulo": "Relatório de Estabilidade Financeira, outubro de 2026",
+    "pagina": 85,
+    "url": "https://www.bcb.gov.br/content/publicacoes/ref/202610/RELESTAB202610-refPub.pdf#page=85",
+    "texto": "2.5 Incidentes cibernéticos: fatores de risco, implicações para a estabilidade financeira e medidas preventivas Sumário O aumento dos incidentes cibernéticos reportados ao BC em 2026 deve ser analisado em conjunto com o aprimoramento da capacidade de monitoramento e detecção desses eventos. Até setembro de 2026, foram registrados 99 incidentes, ante 76 em todo o ano de 2025 e 59 em 2024 (Gráfico 2.5.1). Além da crescente digitalização dos serviços financeiros e da ampliação da interconectividade entre os participantes do SFN, a evolução dos registros também é justificada pelo fortalecimento dos mecanismos de monitoramento, detecção e reporte implementados pelas instituições supervisionadas e pelo BC. Esse aprimoramento ampliou a visibilidade sobre eventos que anteriormente poderiam não ser identificados ou reportados. Gráfico 2.5.1 – Incidentes totais e fraudes por ano Unidades"
+   },
+   {
+    "id": "ref_2026_10:90:1",
+    "titulo": "Relatório de Estabilidade Financeira, outubro de 2026",
+    "pagina": 90,
+    "url": "https://www.bcb.gov.br/content/publicacoes/ref/202610/RELESTAB202610-refPub.pdf#page=90",
+    "texto": "percentuais sugerem espaço para evolução de mecanismos capazes de identificar desvios de comportamento em alta velocidade, correlacionar sinais entre canais e instituições e acionar bloqueios preventivos antes da dispersão dos recursos em múltiplas contas. Os incidentes monitorados em 2026 permitiram aprofundar o diagnóstico das principais vulnerabilidades exploradas pelos criminosos. Entre elas, destacam-se deficiências na gestão do relacionamento com terceiros e prestadores de serviços críticos; fragilidades no gerenciamento de credenciais e de acessos privilegiados; proteção inadequada de certificados digitais, chaves privadas e outros segredos; insuficiências na segurança e na governança de serviços providos por APIs; exposição indevida de serviços e interfaces administrativas; falhas na segregação de ambientes computacionais; manutenção de ativos tecnológicos e credenciais legadas; e limitações na geração de registros, na conciliação de operações e no monitoramento de comportamentos anômalos."
+   }
+  ]
+ },
+ {
+  "pergunta": "Se o Comef aumentar o adicional contracíclico de capital, quanto tempo os bancos têm para se adequar?",
+  "tipo": "documento",
+  "certo": true,
+  "motivo": "",
+  "situacao": "respondida",
+  "texto": "Se o Comef aumentar o adicional contracíclico de capital, os bancos têm doze meses para se adequar, conforme indicado em [D1] e [D3].",
+  "passos": [
+   {
+    "acao": "documentos",
+    "busca": "tempo para adequacao depois aumento do adicional contraciclico de capital"
+   },
+   {
+    "acao": "responder",
+    "texto": "Se o Comef aumentar o adicional contracíclico de capital, os bancos têm doze meses para se adequar, conforme indicado em [D1] e [D3]."
+   }
+  ],
+  "consultas": [],
+  "correcoes": 0,
+  "segundos": 3.1,
+  "maquina": "PC, AMD Radeon RX 6750 XT, 12 threads, llama.cpp b13804",
+  "busca": "combinada",
+  "gabarito": null,
+  "trechos": [
+   {
+    "id": "ref_2026_10:9:3",
+    "titulo": "Relatório de Estabilidade Financeira, outubro de 2026",
+    "pagina": 9,
+    "url": "https://www.bcb.gov.br/content/publicacoes/ref/202610/RELESTAB202610-refPub.pdf#page=9",
+    "texto": "aumentar o ACCPBrasil, as IFs têm doze meses para se adequar; se o reduzir, as instituições podem utilizar o capital liberado imediatamente. Essas decisões foram tomadas pelo Comef no exercício de suas atribuições previstas no regulamento anexo à Resolução BCB 173, de 9 de dezembro de 2021, e seguiram os princípios e os objetivos descritos no Comunicado 30.371, de 30 de janeiro de 2017."
+   },
+   {
+    "id": "ref_2026_10:9:1",
+    "titulo": "Relatório de Estabilidade Financeira, outubro de 2026",
+    "pagina": 9,
+    "url": "https://www.bcb.gov.br/content/publicacoes/ref/202610/RELESTAB202610-refPub.pdf#page=9",
+    "texto": "Nas 65ª e 66ª reuniões ordinárias, realizadas de 26 a 27 de maio e de 25 a 26 de agosto de 2026, respectivamente, o Comef decidiu manter o Adicional Contracíclico de Capital Principal relativo ao Brasil (ACCPBrasil) em 0%.3 O Comitê considera que o SFN está preparado para enfrentar a materialização de risco de crédito. As provisões para perdas de crédito e os níveis de liquidez e de capital dos bancos se mantêm adequados. Diante da reduzida exposição cambial e da pequena dependência de funding externo, a exposição do SFN a flutuações financeiras originadas no exterior é baixa."
+   },
+   {
+    "id": "ref_2025_04:9:4",
+    "titulo": "Relatório de Estabilidade Financeira, abril de 2025",
+    "pagina": 9,
+    "url": "https://www.bcb.gov.br/content/publicacoes/ref/202504/RELESTAB202504-refPub.pdf#page=9",
+    "texto": "Assim, considerando as condições financeiras, os preços dos ativos e as expectativas quanto ao comportamento do mercado de crédito, nas 59ª e 60ª reuniões ordinárias, o Comef considerou apropriado manter o ACCPBrasil em 0% (zero por cento). Se o Comitê aumentar o ACCPBrasil, as IFs têm doze meses para se adequar; se reduzir, as instituições podem utilizar o capital liberado imediatamente. Essas decisões foram tomadas pelo Comef no exercício de suas atribuições previstas no Regulamento anexo à Resolução BCB 173, de 9 de dezembro de 2021, e seguiram os princípios e os objetivos descritos no Comunicado 30.371, de 30 de janeiro de 2017."
+   }
+  ]
+ },
+ {
+  "pergunta": "Quantas instituições entraram nos testes de estresse do relatório de outubro de 2026?",
+  "tipo": "documento",
+  "certo": true,
+  "motivo": "",
+  "situacao": "respondida",
+  "texto": "O relatório de outubro de 2026 menciona que 106 instituições participaram dos testes de estresse, representando 97,31% do ativo total do sistema, conforme [D1].",
+  "passos": [
+   {
+    "acao": "documentos",
+    "busca": "testes de estresse relatorio outubro 2026"
+   },
+   {
+    "acao": "responder",
+    "texto": "O relatório de outubro de 2026 menciona que 106 instituições participaram dos testes de estresse, representando 97,31% do ativo total do sistema, conforme [D1]."
+   }
+  ],
+  "consultas": [],
+  "correcoes": 0,
+  "segundos": 3.6,
+  "maquina": "PC, AMD Radeon RX 6750 XT, 12 threads, llama.cpp b13804",
+  "busca": "combinada",
+  "gabarito": null,
+  "trechos": [
+   {
+    "id": "ref_2026_10:50:3",
+    "titulo": "Relatório de Estabilidade Financeira, outubro de 2026",
+    "pagina": 50,
+    "url": "https://www.bcb.gov.br/content/publicacoes/ref/202610/RELESTAB202610-refPub.pdf#page=50",
+    "texto": "44 O conceito de necessidade de capital engloba valores suficientes para retornar o PR das instituições a um nível que atenda aos três índices de exigência de capital (IB, IPR1 e ICP) e também ao adicional de capital principal (ACP), afastando as restrições à distribuição de proventos, previstas na Resolução BCB 200, de 2022. Em particular, IFs consideradas sistemicamente importantes estão sujeitas ao Adicional de Capital Principal Sistêmico (ACPSistêmico). 45 Os testes de estresse foram realizados com 106 instituições, que representam 97,31% do ativo total do sistema. A participação nos testes é determinada em função da disponibilidade e da qualidade dos documentos regulatórios."
+   },
+   {
+    "id": "ref_2026_10:112:4",
+    "titulo": "Relatório de Estabilidade Financeira, outubro de 2026",
+    "pagina": 112,
+    "url": "https://www.bcb.gov.br/content/publicacoes/ref/202610/RELESTAB202610-refPub.pdf#page=112",
+    "texto": "de financiamento empresarial, apesar de contratadas com PFs. Embora também seja calculado, o serviço da dívida com as modalidades de cartão de crédito à vista ou parcelado lojista não compõe a medida básica do CR, sendo incorporado ao serviço da dívida mensal em medidas alternativas do indicador em questão. Testes de estresse – Compostos por um teste de estresse macroeconômico e por análises de sensibilidade a fatores de risco julgados relevantes, os testes de estresse são simulações utilizadas para estimar as perdas resultantes da materialização de eventos extremos, porém plausíveis, e avaliar a resiliência de uma instituição ou do sistema financeiro. Dessa forma, é possível determinar o impacto sobre o capital das instituições tendo em vista situações de perdas não esperadas e, portanto, não aprovisionadas, causadas por grandes oscilações em variáveis macroeconômicas. Para cada cenário de estresse, são calculados os novos índices de exigência de capital: IB, IPR1 e ICP. Uma instituição é considerada desenquadrada se não atender a qualquer um dos três índices de exigência de capital e considerada insolvente no caso de perda total do capital principal. É avaliada a relevância das instituições que ficariam desenquadradas e/ou tecnicamente insolventes, e o capital adicional necessário para que nenhum banco viesse a desenquadrar-se é calculado. A relevância é apurada com base na"
+   },
+   {
+    "id": "ref_2026_10:52:3",
+    "titulo": "Relatório de Estabilidade Financeira, outubro de 2026",
+    "pagina": 52,
+    "url": "https://www.bcb.gov.br/content/publicacoes/ref/202610/RELESTAB202610-refPub.pdf#page=52",
+    "texto": "Os resultados dos testes de estresse realizados pelas principais IFs reforçam a avaliação da adequação dos níveis de capital. Em nenhum dos cenários definidos pelo BC foram observados desenquadramentos regulatórios (Gráfico 1.2.5.10), o que corrobora a percepção de resiliência dessas"
+   }
+  ]
+ },
+ {
+  "pergunta": "A partir de que mês e ano há dados publicados no SCR.data?",
+  "tipo": "documento",
+  "certo": true,
+  "motivo": "",
+  "situacao": "respondida",
+  "texto": "Os dados do SCR.data são publicados a partir de junho de 2012, conforme indicado em [D1].",
+  "passos": [
+   {
+    "acao": "documentos",
+    "busca": "data de publicacao do scr.data"
+   },
+   {
+    "acao": "responder",
+    "texto": "Os dados do SCR.data são publicados a partir de junho de 2012, conforme indicado em [D1]."
+   }
+  ],
+  "consultas": [],
+  "correcoes": 0,
+  "segundos": 4.4,
+  "maquina": "PC, AMD Radeon RX 6750 XT, 12 threads, llama.cpp b13804",
+  "busca": "combinada",
+  "gabarito": null,
+  "trechos": [
+   {
+    "id": "scr_metodologia:1:1",
+    "titulo": "Metodologia do SCR.data",
+    "pagina": 1,
+    "url": "https://www.bcb.gov.br/content/estabilidadefinanceira/scr/scr.data/scr_data_metodologia.pdf#page=1",
+    "texto": "Introdução O Banco Central do Brasil divulga mensalmente informações agregadas das operações de crédito recebidas através do Sistema de Informações de Créditos – SCR. Os relatórios são atualizados no último dia útil do mês, disponibilizando os dados após 30 dias do fechamento de cada período. São disponibilizados dados agregados de Carteira Ativa, Inadimplência e Ativo Problemático com possibilidade de detalhamento por tipo de cliente (PF/PJ), modalidade de crédito, unidade da federação, Classificação Nacional de Atividades Econômicas – CNAE (PJ), natureza da ocupação (PF), porte/rendimento dos clientes, origem de recursos e indexador das operações. Adicionalmente ao recurso gráfico apresentado na página, o relatório também disponibiliza aproximadamente 700 mil séries mensais acessíveis pelo portal de dados abertos. A publicação compreende o período de junho de 2012 até a atualidade. Os dados desse relatório podem divergir do contido em outras publicações disponibilizadas pelo Banco Central. Isso ocorre porque algumas das publicações são baseadas em documentos que contêm dados agregados, enquanto essa é baseada no documento 3040 (SCR), com informações detalhadas de todas as operações de crédito cursadas no país de valor superior a R$ 1.000 até a data-base de maio/16 e de valor superior a R$ 200 a partir da data-base junho/16. Dada a complexidade de geração dessas informações, existe uma margem de tolerância entre o total informado e os saldos dos demonstrativos contábeis. Outra fonte possível de divergência refere-se ao atraso na remessa ou substituição de algum dos documentos envolvidos. Além disso, quando em alguma agregação o número de operações é muito baixo, ele é agrupado na modalidade \"Outros Créditos\". Assim, a soma do total do arquivo por modalidade não representa necessariamente o total daquela modalidade no Sistema Financeiro. Para a obtenção de dados consolidados, deve-se consultar a Nota para a Imprensa das Estatísticas monetárias e de crédito, bem como o Sistema Gerenciador de Séries Temporais (SGS).” Não compõem as informações disponibilizadas os saldos de dependências ou empresas controladas pela instituição financeira no exterior."
+   },
+   {
+    "id": "scr_metodologia:5:1",
+    "titulo": "Metodologia do SCR.data",
+    "pagina": 5,
+    "url": "https://www.bcb.gov.br/content/estabilidadefinanceira/scr/scr.data/scr_data_metodologia.pdf#page=5",
+    "texto": "S4 - Instituições de porte inferior a 0,1%. S5 - Composto por instituições de porte inferior a 0,1% que utilizem metodologia facultativa simplificada para apuração dos requerimentos mínimos de Patrimônio de Referência (PR), de Nível I e de Capital Principal, exceto bancos múltiplos, bancos comerciais, bancos de investimento, bancos de câmbio e caixas econômicas e não sujeitas a apuração de PR. Período Opção de intervalo de datas-bases com possibilidade de escolha de data inicial a partir de 06/2012. As aberturas de Tipo de Cliente apresentadas no relatório referenciam ao Anexo 11 do Leiaute do SCR, disponível em https://www.bcb.gov.br/estabilidadefinanceira/scrdoc3040, e são equivalentes às disponibilizadas no IF.data https://www3.bcb.gov.br/ifdata/. e."
+   },
+   {
+    "id": "scr_metodologia:5:3",
+    "titulo": "Metodologia do SCR.data",
+    "pagina": 5,
+    "url": "https://www.bcb.gov.br/content/estabilidadefinanceira/scr/scr.data/scr_data_metodologia.pdf#page=5",
+    "texto": "As modalidades apresentadas no relatório representam uma agregação das submodalidades disponíveis no Anexo 3 do Leiaute do SCR, disponível em https://www.bcb.gov.br/estabilidadefinanceira/scrdoc3040, e são equivalentes às disponibilizadas no IF.data - https://www3.bcb.gov.br/ifdata/. Equivalência entre as modalidades do SCR.data e as modalidades do SCR: https://www.bcb.gov.br/content/estabilidadefinanceira/Leiaute_de_documentos/scrdoc3040/Equivalencia_Modali dades.xlsx f. UF O total nacional mais as 27 unidades da federação estão presentes no relatório. A informação segregada por unidades da federação é baseada no CEP de residência das pessoas físicas ou da Sede das pessoas jurídicas."
+   }
+  ]
+ },
+ {
+  "pergunta": "No SCR.data, como se decide a qual estado pertence o crédito de uma empresa?",
+  "tipo": "documento",
+  "certo": true,
+  "motivo": "",
+  "situacao": "respondida",
+  "texto": "O crédito de uma empresa é atribuído ao estado da sua sede, conforme indicado no CEP da sede das pessoas jurídicas, conforme [D1] e [D2].",
+  "passos": [
+   {
+    "acao": "documentos",
+    "busca": "SCR.data como se decide a qual estado pertence o crédito de uma empresa"
+   },
+   {
+    "acao": "responder",
+    "texto": "O crédito de uma empresa é atribuído ao estado da sua sede, conforme indicado no CEP da sede das pessoas jurídicas, conforme [D1] e [D2]."
+   }
+  ],
+  "consultas": [],
+  "correcoes": 0,
+  "segundos": 4.6,
+  "maquina": "PC, AMD Radeon RX 6750 XT, 12 threads, llama.cpp b13804",
+  "busca": "combinada",
+  "gabarito": null,
+  "trechos": [
+   {
+    "id": "scr_metodologia:3:1",
+    "titulo": "Metodologia do SCR.data",
+    "pagina": 3,
+    "url": "https://www.bcb.gov.br/content/estabilidadefinanceira/scr/scr.data/scr_data_metodologia.pdf#page=3",
+    "texto": "PJ - Operações com recebíveis PJ - Outros créditos PJ - Rural e agroindustrial PJ - Capital de giro PJ - Comércio exterior PJ - Habitacional As modalidades apresentadas no relatório representam uma agregação das submodalidades disponíveis no Anexo 3 do Leiaute do SCR, disponível em https://www.bcb.gov.br/estabilidadefinanceira/scrdoc3040, e são equivalentes às disponibilizadas no IF.data - https://www3.bcb.gov.br/ifdata/. Equivalência entre as modalidades do SCR.data e as modalidades do SCR: https://www.bcb.gov.br/content/estabilidadefinanceira/Leiaute_de_documentos/scrdoc3040/Equivalencia_Modali dades.xlsx d. UF O total nacional mais as 27 unidades da federação estão presentes no relatório. A informação segregada por unidades da federação é baseada no CEP de residência das pessoas físicas ou da Sede das pessoas jurídicas."
+   },
+   {
+    "id": "scr_metodologia:5:3",
+    "titulo": "Metodologia do SCR.data",
+    "pagina": 5,
+    "url": "https://www.bcb.gov.br/content/estabilidadefinanceira/scr/scr.data/scr_data_metodologia.pdf#page=5",
+    "texto": "As modalidades apresentadas no relatório representam uma agregação das submodalidades disponíveis no Anexo 3 do Leiaute do SCR, disponível em https://www.bcb.gov.br/estabilidadefinanceira/scrdoc3040, e são equivalentes às disponibilizadas no IF.data - https://www3.bcb.gov.br/ifdata/. Equivalência entre as modalidades do SCR.data e as modalidades do SCR: https://www.bcb.gov.br/content/estabilidadefinanceira/Leiaute_de_documentos/scrdoc3040/Equivalencia_Modali dades.xlsx f. UF O total nacional mais as 27 unidades da federação estão presentes no relatório. A informação segregada por unidades da federação é baseada no CEP de residência das pessoas físicas ou da Sede das pessoas jurídicas."
+   },
+   {
+    "id": "scr_metodologia:1:1",
+    "titulo": "Metodologia do SCR.data",
+    "pagina": 1,
+    "url": "https://www.bcb.gov.br/content/estabilidadefinanceira/scr/scr.data/scr_data_metodologia.pdf#page=1",
+    "texto": "Introdução O Banco Central do Brasil divulga mensalmente informações agregadas das operações de crédito recebidas através do Sistema de Informações de Créditos – SCR. Os relatórios são atualizados no último dia útil do mês, disponibilizando os dados após 30 dias do fechamento de cada período. São disponibilizados dados agregados de Carteira Ativa, Inadimplência e Ativo Problemático com possibilidade de detalhamento por tipo de cliente (PF/PJ), modalidade de crédito, unidade da federação, Classificação Nacional de Atividades Econômicas – CNAE (PJ), natureza da ocupação (PF), porte/rendimento dos clientes, origem de recursos e indexador das operações. Adicionalmente ao recurso gráfico apresentado na página, o relatório também disponibiliza aproximadamente 700 mil séries mensais acessíveis pelo portal de dados abertos. A publicação compreende o período de junho de 2012 até a atualidade. Os dados desse relatório podem divergir do contido em outras publicações disponibilizadas pelo Banco Central. Isso ocorre porque algumas das publicações são baseadas em documentos que contêm dados agregados, enquanto essa é baseada no documento 3040 (SCR), com informações detalhadas de todas as operações de crédito cursadas no país de valor superior a R$ 1.000 até a data-base de maio/16 e de valor superior a R$ 200 a partir da data-base junho/16. Dada a complexidade de geração dessas informações, existe uma margem de tolerância entre o total informado e os saldos dos demonstrativos contábeis. Outra fonte possível de divergência refere-se ao atraso na remessa ou substituição de algum dos documentos envolvidos. Além disso, quando em alguma agregação o número de operações é muito baixo, ele é agrupado na modalidade \"Outros Créditos\". Assim, a soma do total do arquivo por modalidade não representa necessariamente o total daquela modalidade no Sistema Financeiro. Para a obtenção de dados consolidados, deve-se consultar a Nota para a Imprensa das Estatísticas monetárias e de crédito, bem como o Sistema Gerenciador de Séries Temporais (SGS).” Não compõem as informações disponibilizadas os saldos de dependências ou empresas controladas pela instituição financeira no exterior."
+   }
+  ]
+ },
+ {
+  "pergunta": "Pelas regras novas, em quantos meses a carteira mais arriscada pode chegar a 100% de provisão?",
+  "tipo": "documento",
+  "certo": true,
+  "motivo": "",
+  "situacao": "respondida",
+  "texto": "De acordo com [D1], as regras novas estabelecem que a carteira mais arriscada (Carteira 5) pode demorar até quinze meses depois do inadimplemento para ser completamente provisionada.",
+  "passos": [
+   {
+    "acao": "documentos",
+    "busca": "regras novas carteira mais arriscada provisão 100%"
+   },
+   {
+    "acao": "responder",
+    "texto": "De acordo com as regras novas, a carteira mais arriscada (Carteira 5) pode demorar até quinze meses depois do inadimplemento para ser completamente provisionada."
+   },
+   {
+    "acao": "responder",
+    "texto": "De acordo com [D1], as regras novas estabelecem que a carteira mais arriscada (Carteira 5) pode demorar até quinze meses depois do inadimplemento para ser completamente provisionada."
+   }
+  ],
+  "consultas": [],
+  "correcoes": 0,
+  "segundos": 7.2,
+  "maquina": "PC, AMD Radeon RX 6750 XT, 12 threads, llama.cpp b13804",
+  "busca": "combinada",
+  "gabarito": null,
+  "trechos": [
+   {
+    "id": "rpm_2025_09_boxe:1:2",
+    "titulo": "Relatório de Política Monetária, setembro de 2025, boxe sobre inadimplência",
+    "pagina": 1,
+    "url": "https://www.bcb.gov.br/content/ri/relatorioinflacao/202509/rpm202509b6p.pdf#page=1",
+    "texto": "O boxe avalia o impacto das novas regras de contabilização de instrumentos financeiros na taxa de inadimplência das operações de crédito do Sistema Financeiro Nacional. Estima-se que a maior parte, cerca de 70%, do aumento da inadimplência observado até junho de 2025 esteja associada aos efeitos da mudança regulatória. Ao longo de 2025, a taxa de inadimplência das operações de crédito do Sistema Financeiro Nacional (SFN) tem apresentado aumento. Um dos elementos que afetou o indicador no período mencionado foi a entrada em vigor de novos conceitos e critérios contábeis para mensurar os instrumentos financeiros, a partir de 1º de janeiro de 2025.1 Nesse novo arcabouço, marcado pela constituição de provisão para perdas esperadas, muitas operações inadimplentes passaram a ficar mais tempo na carteira de crédito antes da baixa a prejuízo, o que elevou o percentual de operações com atraso acima de 90 dias no SFN. O Gráfico 1 ilustra a mudança regulatória para a constituição de provisões de operações inadimplentes, apresentando como era antes (barras) e como ficou depois (linhas). Até 2024, após se tornar inadimplente (o que ocorre quando há algum pagamento com três meses de atraso), uma operação alcançaria a antiga classificação de risco “H” após assim permanecer por três meses. Nesse momento a instituição financeira (IF) já deveria constituir uma provisão de 100%.2 Seis meses depois (nove meses após o inadimplemento), a operação deveria ser baixada a prejuízo, tipicamente. Nas regras que entraram em vigor em 2025,3 estabeleceram-se pisos de provisão de perda incorrida, que aumentam de forma mais gradual com o tempo de atraso e que demoram mais para alcançar o patamar de 100%. Esses pisos de provisão dependem da modalidade de crédito, das garantias e da faixa de atraso da operação.4 Por exemplo, a Carteira 1, composta de dívidas com boas garantias e menos arriscadas, pode demorar até 21 meses depois do inadimplemento para ser completamente provisionada. Mesmo a carteira mais arriscada (Carteira 5), composta majoritariamente por crédito pessoal, pode demorar até quinze meses para ser completamente provisionada."
+   },
+   {
+    "id": "rpm_2025_09_boxe:1:3",
+    "titulo": "Relatório de Política Monetária, setembro de 2025, boxe sobre inadimplência",
+    "pagina": 1,
+    "url": "https://www.bcb.gov.br/content/ri/relatorioinflacao/202509/rpm202509b6p.pdf#page=1",
+    "texto": "Meses de atraso a partir do inadimplemento Regras antigas ( Res. 2682) Novas regras - Carteira 5 (mais arriscada) 1/ Para maiores detalhes das mudanças, ver Relatório de Estabilidade Financeira de Outubro/2024, Tema Selecionado “2.3 – Convergência regulatória com os padrões contábeis internacionais: instrumentos financeiros e hedge”. 2/ Resolução 2.682, de 1999. Para as operações com prazo a decorrer superior a 36 meses, admitia-se a contagem em dobro dos prazos citados. 3/ Resolução Conselho Monetário Nacional (CMN) 4.966, de 2021, e Resolução BCB 352, de 2023. 4/ Para maiores detalhes sobre os tipos de carteira, ver Resolução BCB 352, de 2023. A seção II define as modalidades de crédito e as garantias que compõem cada carteira. O Anexo I desta Resolução apresenta os valores de provisão mínima para perdas incorridas por faixa de atraso e tipo de carteira."
+   },
+   {
+    "id": "ref_2025_04:35:1",
+    "titulo": "Relatório de Estabilidade Financeira, abril de 2025",
+    "pagina": 35,
+    "url": "https://www.bcb.gov.br/content/publicacoes/ref/202504/RELESTAB202504-refPub.pdf#page=35",
+    "texto": "As provisões mantiveram-se superiores às perdas esperadas da carteira de crédito. As provisões constituídas pelas entidades permaneceram compatíveis com as estimativas de perda esperada feitas pelo BC para o SFN e para os principais segmentos (Gráfico 1.2.2.32). A cobertura de perdas por provisão no SFN alcançou 1,06 em dezembro de 2024, com pequena variação nas estimativas de perda esperada e leve redução nas provisões, que acompanharam a queda dos APs. Novas regras de contabilização de instrumentos financeiros alteram os critérios para constituição de provisão para perdas esperadas associadas ao risco de crédito e ampliam o escopo de instrumentos a ela sujeitos. Os normativos56 entram em vigor em 1º de janeiro de 2025 e também estabelecem que, além de constituir provisão para perdas esperadas calculadas pelos seus modelos, as entidades deverão observar níveis regulamentares de provisão para perdas incorridas. No caso de entidades que utilizem a metodologia simplificada, também deverão ser observados níveis regulamentares de provisão adicional para perdas esperadas."
+   }
+  ]
+ },
+ {
+  "pergunta": "Que resolução de 1999 definia as provisões antes das regras de 2025?",
+  "tipo": "documento",
+  "certo": true,
+  "motivo": "",
+  "situacao": "respondida",
+  "texto": "A Resolução 2.682, de 1999, definia as provisões antes das regras de 2025, que foram introduzidas pela Resolução Conselho Monetário Nacional (CMN) 4.966, de 2021, e pela Resolução BCB 352, de 2023, conforme citado em [D3].",
+  "passos": [
+   {
+    "acao": "documentos",
+    "busca": "resolucao 1999 provisoes 2025"
+   },
+   {
+    "acao": "responder",
+    "texto": "A Resolução 2.682, de 1999, definia as provisões antes das regras de 2025, que foram introduzidas pela Resolução Conselho Monetário Nacional (CMN) 4.966, de 2021, e pela Resolução BCB 352, de 2023."
+   },
+   {
+    "acao": "responder",
+    "texto": "A Resolução 2.682, de 1999, definia as provisões antes das regras de 2025, que foram introduzidas pela Resolução Conselho Monetário Nacional (CMN) 4.966, de 2021, e pela Resolução BCB 352, de 2023, conforme citado em [D3]."
+   }
+  ],
+  "consultas": [],
+  "correcoes": 0,
+  "segundos": 6.3,
+  "maquina": "PC, AMD Radeon RX 6750 XT, 12 threads, llama.cpp b13804",
+  "busca": "combinada",
+  "gabarito": null,
+  "trechos": [
+   {
+    "id": "ref_2025_04:35:4",
+    "titulo": "Relatório de Estabilidade Financeira, abril de 2025",
+    "pagina": 35,
+    "url": "https://www.bcb.gov.br/content/publicacoes/ref/202504/RELESTAB202504-refPub.pdf#page=35",
+    "texto": "capital regulatório, em linha com as recomendações do Comitê de Basileia.60 Novas regras contábeis levam a um incremento na cobertura de perdas de crédito por provisão, contribuindo para a estabilidade do sistema financeiro. Para avaliar o efeito das novas regras contábeis no provisionamento de perdas de crédito, foi feita uma estimativa das provisões que deverão ser constituídas pelas entidades, considerando as perdas esperadas estimadas pelos modelos do BC e os níveis regulamentares de provisão para perdas incorridas e de provisão adicional para perdas esperadas.61 Essa provisão estimada foi comparada com a provisão ajustada, formada pela soma das provisões atuais com o aumento das provisões reportado pelas entidades na pesquisa ou nas demonstrações contábeis publicadas."
+   },
+   {
+    "id": "ref_2025_04:35:1",
+    "titulo": "Relatório de Estabilidade Financeira, abril de 2025",
+    "pagina": 35,
+    "url": "https://www.bcb.gov.br/content/publicacoes/ref/202504/RELESTAB202504-refPub.pdf#page=35",
+    "texto": "As provisões mantiveram-se superiores às perdas esperadas da carteira de crédito. As provisões constituídas pelas entidades permaneceram compatíveis com as estimativas de perda esperada feitas pelo BC para o SFN e para os principais segmentos (Gráfico 1.2.2.32). A cobertura de perdas por provisão no SFN alcançou 1,06 em dezembro de 2024, com pequena variação nas estimativas de perda esperada e leve redução nas provisões, que acompanharam a queda dos APs. Novas regras de contabilização de instrumentos financeiros alteram os critérios para constituição de provisão para perdas esperadas associadas ao risco de crédito e ampliam o escopo de instrumentos a ela sujeitos. Os normativos56 entram em vigor em 1º de janeiro de 2025 e também estabelecem que, além de constituir provisão para perdas esperadas calculadas pelos seus modelos, as entidades deverão observar níveis regulamentares de provisão para perdas incorridas. No caso de entidades que utilizem a metodologia simplificada, também deverão ser observados níveis regulamentares de provisão adicional para perdas esperadas."
+   },
+   {
+    "id": "rpm_2025_09_boxe:1:3",
+    "titulo": "Relatório de Política Monetária, setembro de 2025, boxe sobre inadimplência",
+    "pagina": 1,
+    "url": "https://www.bcb.gov.br/content/ri/relatorioinflacao/202509/rpm202509b6p.pdf#page=1",
+    "texto": "Meses de atraso a partir do inadimplemento Regras antigas ( Res. 2682) Novas regras - Carteira 5 (mais arriscada) 1/ Para maiores detalhes das mudanças, ver Relatório de Estabilidade Financeira de Outubro/2024, Tema Selecionado “2.3 – Convergência regulatória com os padrões contábeis internacionais: instrumentos financeiros e hedge”. 2/ Resolução 2.682, de 1999. Para as operações com prazo a decorrer superior a 36 meses, admitia-se a contagem em dobro dos prazos citados. 3/ Resolução Conselho Monetário Nacional (CMN) 4.966, de 2021, e Resolução BCB 352, de 2023. 4/ Para maiores detalhes sobre os tipos de carteira, ver Resolução BCB 352, de 2023. A seção II define as modalidades de crédito e as garantias que compõem cada carteira. O Anexo I desta Resolução apresenta os valores de provisão mínima para perdas incorridas por faixa de atraso e tipo de carteira."
+   }
+  ]
+ },
+ {
+  "pergunta": "Quanto o Pix pesava no total de pagamentos de varejo, segundo o relatório de abril de 2025?",
+  "tipo": "documento",
+  "certo": true,
+  "motivo": "",
+  "situacao": "respondida",
+  "texto": "Segundo o relatório de abril de 2025 [D2], o Pix representava 25,8% do total de pagamentos de varejo.",
+  "passos": [
+   {
+    "acao": "documentos",
+    "busca": "peso do Pix no total de pagamentos de varejo relatório abril 2025"
+   },
+   {
+    "acao": "responder",
+    "texto": "Segundo o relatório de abril de 2025 ([D2]), o Pix representava 25,8% do total de pagamentos de varejo."
+   }
+  ],
+  "consultas": [],
+  "correcoes": 0,
+  "segundos": 3.9,
+  "maquina": "PC, AMD Radeon RX 6750 XT, 12 threads, llama.cpp b13804",
+  "busca": "combinada",
+  "gabarito": null,
+  "trechos": [
+   {
+    "id": "ref_2026_10:63:1",
+    "titulo": "Relatório de Estabilidade Financeira, outubro de 2026",
+    "pagina": 63,
+    "url": "https://www.bcb.gov.br/content/publicacoes/ref/202610/RELESTAB202610-refPub.pdf#page=63",
+    "texto": "O Pix segue aumentando sua relevância no SFN e no SPB. No semestre, essa ferramenta de pagamento instantâneo chegou a representar 31,0% do total de pagamentos de varejo. O crescimento no volume de transações foi de 19,3% nos últimos doze meses (Gráfico 1.4.3), e a maior parte das transações ocorreu entre pessoas e empresas (P2B) (Gráfico 1.4.4). Ainda no semestre, o SPI manteve disponibilidade acima de 99,9% em todo o período, e 99% das transações foram processadas pelo SPI em até 0,364 segundos. Gráfico 1.4.3 – Pix interbancários (liquidados via SPI) e Pix intrabancários (liquidados na instituição) Dados mensais, a cada seis meses Gráfico 1.4.4 – Natureza de transações Pix no SPI Percentual de transações – Dados mensais, a cada seis meses suficientes para cobrir o risco associado a elevado percentual das carteiras dos investidores, conforme apurado pelo BC (Gráfico 1.4.5)."
+   },
+   {
+    "id": "ref_2025_04:56:2",
+    "titulo": "Relatório de Estabilidade Financeira, abril de 2025",
+    "pagina": 56,
+    "url": "https://www.bcb.gov.br/content/publicacoes/ref/202504/RELESTAB202504-refPub.pdf#page=56",
+    "texto": "O Pix segue aumentando sua relevância no SFN e no SPB. No semestre, essa ferramenta de pagamento instantâneo chegou a representar 25,8% do total de pagamentos de varejo. O crescimento no volume de transações foi de 22,6% (Gráfico 1.4.3) e a maior parte das transações ocorreu entre pessoas (Gráfico 1.4.4), embora se observe um crescimento contínuo na participação dos demais casos de uso. Ainda no semestre, o SPI manteve disponibilidade acima de 99,9% em todo o período, e 99% das transações foram processadas pelo SPI em até 0,581 segundos. Gráfico 1.4.3 – Pix interbancários (liquidados via SPI) e Pix intrabancários (liquidados na instituição) [dados mensais, a cada seis meses] 99 Compreende, entre outros, os seguintes sistemas de liquidação bruta em tempo real: STR, SPI e Sistema de Transferências de Fundos (CIP – Sitraf)."
+   },
+   {
+    "id": "ref_2025_04:7:2",
+    "titulo": "Relatório de Estabilidade Financeira, abril de 2025",
+    "pagina": 7,
+    "url": "https://www.bcb.gov.br/content/publicacoes/ref/202504/RELESTAB202504-refPub.pdf#page=7",
+    "texto": "Os Sistemas do Mercado Financeiro3 contribuíram para o funcionamento seguro e eficiente dos mercados. O sistema financeiro manteve liquidez intradia suficiente para garantir a fluidez das transações no Sistema de Pagamentos Brasileiro (SPB). O Pix segue aumentando sua relevância no SFN e no SPB e já representa cerca de 26% do total de pagamentos de varejo. As liquidações do mercado interbancário deram-se sem nenhuma ocorrência significativa. As exposições de crédito e de liquidez foram adequadamente gerenciadas pela Contraparte Central (CCP) em todos os dias do período. As IFs destacaram que riscos climáticos se materializaram com mais força em 2024 do que no ano"
+   }
+  ]
+ },
+ {
+  "pergunta": "Quantos bilhões em crédito já foram concedidos com dados compartilhados pelo Open Finance desde o começo?",
+  "tipo": "documento",
+  "certo": true,
+  "motivo": "",
+  "situacao": "respondida",
+  "texto": "Desde o início da implementação do Open Finance, foram reportados R$18 bilhões em operações de créditos oriundas da análise dos dados compartilhados pelo Open Finance, conforme informado em [D1].",
+  "passos": [
+   {
+    "acao": "recusar",
+    "motivo": "A base não tem dados separados de Open Finance. Tenho a inadimplência por estado, tipo de cliente e produto."
+   },
+   {
+    "acao": "responder",
+    "texto": "Desde o início da implementação do Open Finance, foram reportados R$18 bilhões em operações de créditos oriundas da análise dos dados compartilhados pelo Open Finance, conforme informado em [D1]."
+   }
+  ],
+  "consultas": [],
+  "correcoes": 0,
+  "segundos": 4.6,
+  "maquina": "PC, AMD Radeon RX 6750 XT, 12 threads, llama.cpp b13804",
+  "busca": "combinada",
+  "gabarito": null,
+  "trechos": [
+   {
+    "id": "ref_2025_04:79:1",
+    "titulo": "Relatório de Estabilidade Financeira, abril de 2025",
+    "pagina": 79,
+    "url": "https://www.bcb.gov.br/content/publicacoes/ref/202504/RELESTAB202504-refPub.pdf#page=79",
+    "texto": "Notificações sobre saldo e débitos ajudam os clientes a evitar custos desnecessários e a gerenciar melhor seus recursos. Esse tipo de funcionalidade teve, no segundo semestre de 2024, a adesão de treze milhões de clientes. Apenas uma respondente da pesquisa reportou ter notificado 1,3 milhão dos seus clientes quanto ao uso iminente de cheque especial em contas compartilhadas, gerando para esses clientes uma economia de R$2 milhões no período e R$12,5 milhões desde o início da oferta da funcionalidade. Operações de crédito Com o Open Finance, o uso de dados para fins de concessão de crédito permite avaliações mais assertivas da capacidade de pagamento e do perfil de risco do cliente, indivíduos ou empresas. Desde o início da implementação, foram reportados R$18 bilhões em operações de créditos oriundas da análise dos dados compartilhados pelo Open Finance. Segundo o mapeamento, as fintechs beneficiaram 4,3 milhões de seus clientes com a oferta de crédito a partir da análise dos dados compartilhados por meio do Open Finance, gerando R$3,2 bilhões de novos créditos para a população no período. Portabilidade de crédito ganha mais agilidade e eficiência para as instituições. O uso de dados compartilhados via Open Finance permite reduzir falhas"
+   },
+   {
+    "id": "ref_2025_04:79:2",
+    "titulo": "Relatório de Estabilidade Financeira, abril de 2025",
+    "pagina": 79,
+    "url": "https://www.bcb.gov.br/content/publicacoes/ref/202504/RELESTAB202504-refPub.pdf#page=79",
+    "texto": "por dados errados nesse processo, trazendo mais facilidade para o cliente iniciar o processo. Ao longo de 2024, uma instituição registrou movimentação de mais de R$2 bilhões em portabilidade de crédito com uso de dados compartilhados via Open Finance. Embora o processo de portabilidade em si não tenha utilizado a infraestrutura do sistema aberto, projeto nesse sentido está sendo desenvolvido para aprimorá-lo ainda mais, gerando maiores ganhos para os clientes. de operações de capital de giro a juros mais competitivos e plataforma de controle financeiro com visão inteligente do fluxo de caixa. No entanto, encontram espaço usos mais sofisticados, como a automatização do processo de fechamento contábil e a conciliação bancária das empresas. Apesar de ainda atenderem a um número relativamente pequeno de clientes, os casos de uso voltados a empresas movimentaram quase R$7 bilhões em 2024."
+   },
+   {
+    "id": "ref_2025_04:78:3",
+    "titulo": "Relatório de Estabilidade Financeira, abril de 2025",
+    "pagina": 78,
+    "url": "https://www.bcb.gov.br/content/publicacoes/ref/202504/RELESTAB202504-refPub.pdf#page=78",
+    "texto": "Adoção e Impacto O crescimento significativo do Open Finance no Brasil é testemunho de seu potencial para transformar o sistema financeiro e beneficiar consumidores. No fim de 2024 – cerca de 4 anos após o início da implementação do Open Finance no Brasil, em 2021 – o ecossistema registrou cerca de 62 milhões de contas com autorização de compartilhamento de dados por seus titulares, significando por volta de 41 milhões de clientes únicos. O crescimento em relação a janeiro de 2024 foi de 47% e 49%, respectivamente. Considerando que o total de clientes do sistema financeiro é em torno de 221 milhões, vislumbra-se ainda significativo potencial de crescimento. O aumento no uso do Open Finance está fortemente correlacionado à crescente oferta de benefícios concretos aos clientes a partir de dados ou serviços compartilhados. São exemplos desses benefícios: crédito mais barato, investimentos mais rentáveis, melhores soluções de pagamento, gerenciadores financeiros, dentre outras possibilidades. Tão importante quanto esses benefícios é o estímulo à modernização das instituições participantes, com a atualização de suas infraestruturas e a incorporação do uso intensivo de dados a seus processos."
+   }
+  ]
+ },
+ {
+  "pergunta": "Qual segmento de bancos passa a cumprir o indicador de liquidez LCR em 2027?",
+  "tipo": "documento",
+  "certo": true,
+  "motivo": "",
+  "situacao": "respondida",
+  "texto": "De acordo com [D1], a partir de 2027, as instituições do Segmento S2 passarão a cumprir o indicador de liquidez LCR.",
+  "passos": [
+   {
+    "acao": "recusar",
+    "motivo": "A base não tem dados sobre o indicador de liquidez LCR ou informações sobre bancos cumprindo indicadores específicos em 2027."
+   },
+   {
+    "acao": "responder",
+    "texto": "De acordo com [D1], a partir de 2027, as instituições do Segmento S2 passarão a cumprir o indicador de liquidez LCR."
+   }
+  ],
+  "consultas": [],
+  "correcoes": 0,
+  "segundos": 4.1,
+  "maquina": "PC, AMD Radeon RX 6750 XT, 12 threads, llama.cpp b13804",
+  "busca": "combinada",
+  "gabarito": null,
+  "trechos": [
+   {
+    "id": "ref_2026_10:25:1",
+    "titulo": "Relatório de Estabilidade Financeira, outubro de 2026",
+    "pagina": 25,
+    "url": "https://www.bcb.gov.br/content/publicacoes/ref/202610/RELESTAB202610-refPub.pdf#page=25",
+    "texto": "1 Dados de LCR agregados das IFs classificadas no Segmento S1 (atualmente: 6 IFs). Fonte: BC A introdução de novo requerimento mínimo de liquidez visa assegurar padrões mais elevados de gestão de liquidez a um amplo universo de IFs. A partir de 2027, as instituições do Segmento S2 passarão a cumprir o requerimento regulatório do Indicador de Liquidez de Curto Prazo (LCR), enquanto entrará em vigor o Indicador de Liquidez de Curto Prazo Simplificado (LCRS),13 regido pela Resolução CMN 5.296, de 2026, ampliando a cobertura regulatória do risco de liquidez para instituições dos segmentos prudenciais S3 e S4. Estudos de impacto conduzidos pelo BC sugerem que, em geral, as instituições abrangidas apresentam níveis de liquidez compatíveis com os novos requisitos (Gráfico 1.2.1.17)."
+   },
+   {
+    "id": "ref_2025_04:20:3",
+    "titulo": "Relatório de Estabilidade Financeira, abril de 2025",
+    "pagina": 20,
+    "url": "https://www.bcb.gov.br/content/publicacoes/ref/202504/RELESTAB202504-refPub.pdf#page=20",
+    "texto": "16 O Indicador de Liquidez de Curto Prazo (LCR) é um índice de cumprimento obrigatório para todas as IFs enquadradas no S1, nos termos do art. 2º da Resolução 4.553/2017. O indicador requer que as instituições mantenham ativos de alta liquidez para suportar saídas de caixa nos próximos trinta dias, considerando o cenário de estresse definido pelo documento do 0,7 0,8 0,9 1 Comitê de Supervisão Bancária de Basileia (Basel Committee on Banking Supervision – BCBS) (www.bis.org/publ/C238.htm). Para mais detalhes, ver Resolução CMN 4.401, de 27 de fevereiro de 2015; e Circular BCB 3.749, de 5 de março de 2015."
+   },
+   {
+    "id": "ref_2026_10:110:1",
+    "titulo": "Relatório de Estabilidade Financeira, outubro de 2026",
+    "pagina": 110,
+    "url": "https://www.bcb.gov.br/content/publicacoes/ref/202610/RELESTAB202610-refPub.pdf#page=110",
+    "texto": "distribuição têm como fonte a Associação Brasileira das Entidades dos Mercados Financeiros e de Capitais (Anbima) e se referem ao volume financeiro anual consolidado de distribuição de produtos do varejo tradicional e alta renda, exceto poupança. O segmento de corretagem contempla os mercados relevantes de ações e de mercadorias e futuros em razão do baixo nível de substitutibilidade entre os produtos negociados no mercado acionário e aqueles transacionados no mercado de mercadorias e futuros, dadas as diferenças entre ativos negociados, ambientes de negócios, plataformas operacionais e perfis de clientes. Índice de Liquidez (IL) – De conceito similar ao indicador regulamentar LCR, o cálculo do IL relaciona o volume de ativos líquidos detidos pela instituição com o fluxo de caixa estressado (estimativa de desembolsos nos trinta dias úteis subsequentes em cenário de estresse)."
+   }
+  ]
+ },
+ {
+  "pergunta": "Quanto o Índice de Basileia caiu em janeiro de 2026 por causa das normas em transição?",
+  "tipo": "documento",
+  "certo": true,
+  "motivo": "",
+  "situacao": "respondida",
+  "texto": "O Índice de Basileia caiu 0,60% em janeiro de 2026 devido às normas em transição, conforme mencionado em [D1].",
+  "passos": [
+   {
+    "acao": "recusar",
+    "motivo": "A base não tem dados sobre Índice de Basileia. Não posso responder sobre isso."
+   },
+   {
+    "acao": "responder",
+    "texto": "O Índice de Basileia caiu 0,60% em janeiro de 2026 devido às normas em transição, conforme mencionado em [D1]."
+   }
+  ],
+  "consultas": [],
+  "correcoes": 0,
+  "segundos": 3.9,
+  "maquina": "PC, AMD Radeon RX 6750 XT, 12 threads, llama.cpp b13804",
+  "busca": "combinada",
+  "gabarito": null,
+  "trechos": [
+   {
+    "id": "ref_2026_10:43:2",
+    "titulo": "Relatório de Estabilidade Financeira, outubro de 2026",
+    "pagina": 43,
+    "url": "https://www.bcb.gov.br/content/publicacoes/ref/202610/RELESTAB202610-refPub.pdf#page=43",
+    "texto": "A discreta redução dos índices de capitalização no semestre concentrou-se em janeiro, refletindo alterações normativas em fase de implementação, tendo sido em grande medida revertida ao longo do período pela maior retenção de lucros. As diversas normas prudenciais que se encontram em regime de transição38 acarretaram uma queda de 0,60% no Índice de Basileia (IB) em janeiro de 2026. Ademais, observou-se aumento importante dos"
+   },
+   {
+    "id": "ref_2025_04:41:1",
+    "titulo": "Relatório de Estabilidade Financeira, abril de 2025",
+    "pagina": 41,
+    "url": "https://www.bcb.gov.br/content/publicacoes/ref/202504/RELESTAB202504-refPub.pdf#page=41",
+    "texto": ". 1 Não foram considerados os dados referentes às sobras das cooperativas de crédito. Os índices de capitalização do sistema continuarão a ser moderadamente impactados pelo aprimoramento da regulação prudencial. Em janeiro de 2025, terão fim as regras de transição do arcabouço prudencial para conglomerados liderados por instituições de pagamento (IPs). Na mesma data, entrarão em vigor as novas metodologias para cálculo da parcela dos ativos ponderados pelo risco (Risk-Weighted Assets – RWA) referente ao risco operacional e para apuração de provisão para perdas associadas ao risco de crédito. Com base na estrutura de capital atual das entidades, estima-se que o impacto dessas alterações regulatórias no Índice de Basileia (IB) do sistema será uma redução de 0,45p.p. em 2025.74"
+   },
+   {
+    "id": "ref_2025_04:41:3",
+    "titulo": "Relatório de Estabilidade Financeira, abril de 2025",
+    "pagina": 41,
+    "url": "https://www.bcb.gov.br/content/publicacoes/ref/202504/RELESTAB202504-refPub.pdf#page=41",
+    "texto": "74 A redução estimada do IB em janeiro de 2025 decorrente de normas recentes pode ser dividida entre as seguintes parcelas: 0,27p.p. em virtude do aumento do RWA para risco operacional pela aplicação da metodologia estabelecida pela Resolução BCB 356, de 30 de novembro de 2023, com implantação faseada entre 2025 e 2028; 0,12p.p. pela aplicação das regras para constituição de perdas esperadas estabelecidas pela Resolução CMN 4.966/2021, com impacto gradual no Capital Principal entre 2025 e 2028; e 0,06 p.p. pelo fim das regras de transição para conglomerados liderados por IPs previstas pelas Resoluções BCB 198, 199 e 201, de 11 de março de 2022. 75 Até junho de 2024, antes da entrada em vigor da Resolução BCB 313, de 28 de abril de 2023, o risco referente às exposições ao risco de crédito dos instrumentos financeiros classificados na carteira de negociação compunha a parcela do RWA para risco de crédito. 76 A margem de capital de cada instituição corresponde à menor margem em todos os requerimentos prudenciais."
+   }
+  ]
+ },
+ {
+  "pergunta": "Que tipos de crédito derrubaram a rentabilidade dos bancos públicos no primeiro semestre de 2026?",
+  "tipo": "documento",
+  "certo": true,
+  "motivo": "",
+  "situacao": "respondida",
+  "texto": "De acordo com [D1], a queda da rentabilidade no primeiro semestre de 2026 foi mais intensa em instituições de controle público, em razão da elevada materialização de risco associada ao crédito rural e ao crédito pessoal.",
+  "passos": [
+   {
+    "acao": "recusar",
+    "motivo": "A base não tem informação sobre rentabilidade dos bancos públicos ou sobre tipos de crédito que derrubaram a rentabilidade. Tenho dados sobre inadimplência, atraso, valor inadimplente, voos, etc."
+   },
+   {
+    "acao": "responder",
+    "texto": "De acordo com [D1], a queda da rentabilidade no primeiro semestre de 2026 foi mais intensa em instituições de controle público, em razão da elevada materialização de risco associada ao crédito rural e ao crédito pessoal."
+   }
+  ],
+  "consultas": [],
+  "correcoes": 0,
+  "segundos": 4.6,
+  "maquina": "PC, AMD Radeon RX 6750 XT, 12 threads, llama.cpp b13804",
+  "busca": "combinada",
+  "gabarito": null,
+  "trechos": [
+   {
+    "id": "ref_2026_10:7:1",
+    "titulo": "Relatório de Estabilidade Financeira, outubro de 2026",
+    "pagina": 7,
+    "url": "https://www.bcb.gov.br/content/publicacoes/ref/202610/RELESTAB202610-refPub.pdf#page=7",
+    "texto": "O SFN permanece rentável e resiliente, mas a rentabilidade recuou no primeiro semestre de 2026. A queda da rentabilidade tem sido mais intensa em instituições de controle público, em razão da elevada materialização de risco associada ao crédito rural e ao crédito pessoal. A margem de crédito seguiu pressionada pelo aumento das despesas com provisões para perdas. Os resultados devem continuar contidos nos próximos períodos devido ao risco de crédito elevado e à desaceleração do crescimento da carteira. A capitalização do SFN permanece robusta para assegurar a intermediação financeira. A discreta queda da capitalização em janeiro decorreu de alterações normativas e foi revertida nos meses seguintes com retenção de lucros. O SFN está sendo impactado em 2026 por duas alterações importantes: a primeira refere-se à nova dinâmica de realização dos ativos fiscais diferidos (AFDs), e a segunda é a nova metodologia para apurar capital mínimo. Apesar da robustez agregada e do regime gradual de transição, parcela relevante das instituições, com baixa representatividade em termos de ativos, poderá necessitar de reforço de capital ou de outros ajustes para atingir os níveis mínimos nos prazos previstos."
+   },
+   {
+    "id": "ref_2026_10:40:1",
+    "titulo": "Relatório de Estabilidade Financeira, outubro de 2026",
+    "pagina": 40,
+    "url": "https://www.bcb.gov.br/content/publicacoes/ref/202610/RELESTAB202610-refPub.pdf#page=40",
+    "texto": "O SFN permanece rentável, contribuindo para a resiliência do capital; contudo, a elevação das despesas de provisões tem pressionado a rentabilidade. Ao longo do primeiro semestre de 2026, a rentabilidade do SFN recuou, sobretudo em razão do menor resultado de instituições públicas. A margem de crédito (Net Interest Margin – NIM) foi pressionada pelo aumento das despesas de provisão, constituídas para fazer frente a um cenário de maior materialização de risco, ainda que esse crescimento tenha sido menos intenso no segundo trimestre de 2026. A eficiência operacional do SFN manteve-se estável. Para os períodos subsequentes, a expectativa de pressão sobre os resultados das IFs permanece, diante da maior materialização do risco de crédito e da desaceleração do crescimento do crédito bancário, em especial em modalidades de maior spread. Após período de estabilidade, o ROE do SFN diminuiu no primeiro semestre de 2026 em todos os segmentos, à exceção do S1 privado. Nesse segmento, a estabilidade das despesas com provisões contribuiu para preservar a rentabilidade (Gráfico 1.2.3.1). Nos demais segmentos, a redução do ROE esteve associada, sobretudo, à elevação das provisões. O segmento público destacou-se pela maior"
+   },
+   {
+    "id": "ref_2026_10:28:1",
+    "titulo": "Relatório de Estabilidade Financeira, outubro de 2026",
+    "pagina": 28,
+    "url": "https://www.bcb.gov.br/content/publicacoes/ref/202610/RELESTAB202610-refPub.pdf#page=28",
+    "texto": "O hiato de crédito amplo recuou no primeiro semestre de 2026. Esse resultado decorre principalmente da redução das contribuições do mercado de capitais e da carteira de crédito às PFs (Gráfico 1.2.2.3). Mesmo com o arrefecimento do crescimento do crédito, o hiato de crédito amplo tende a continuar levemente ascendente por período prolongado, refletindo um mercado de capitais resiliente.17 Gráfico 1.2.2.3 − Hiato de crédito amplo/PIB Área hachurada: previsão"
+   }
+  ]
+ },
+ {
+  "pergunta": "Qual publicação do Banco Central foi encerrada e passou parte do conteúdo para o Relatório de Estabilidade Financeira?",
+  "tipo": "documento",
+  "certo": true,
+  "motivo": "",
+  "situacao": "respondida",
+  "texto": "A publicação que foi encerrada e passou parte do conteúdo para o Relatório de Estabilidade Financeira foi o Relatório de Economia Bancária, que foi descontinuado conforme Resolução BCB 460, de 25 de março de 2025, conforme mencionado em [D1].",
+  "passos": [
+   {
+    "acao": "documentos",
+    "busca": "publicacao encerrada passou parte para relatorio de estabilidade financeira"
+   },
+   {
+    "acao": "responder",
+    "texto": "A publicação que foi encerrada e passou parte do conteúdo para o Relatório de Estabilidade Financeira foi o Relatório de Economia Bancária, que foi descontinuado conforme Resolução BCB 460, de 25 de março de 2025, conforme mencionado em [D1]."
+   }
+  ],
+  "consultas": [],
+  "correcoes": 0,
+  "segundos": 3.4,
+  "maquina": "PC, AMD Radeon RX 6750 XT, 12 threads, llama.cpp b13804",
+  "busca": "combinada",
+  "gabarito": null,
+  "trechos": [
+   {
+    "id": "ref_2026_10:4:3",
+    "titulo": "Relatório de Estabilidade Financeira, outubro de 2026",
+    "pagina": 4,
+    "url": "https://www.bcb.gov.br/content/publicacoes/ref/202610/RELESTAB202610-refPub.pdf#page=4",
+    "texto": "A partir de 2025, o REF passou a divulgar, na primeira edição de cada ano, a decomposição do custo do crédito e do spread, bem como os indicadores de concentração do SFN, anteriormente publicados no Relatório de Economia Bancária, que foi descontinuado conforme Resolução BCB 460, de 25 de março de 2025. O Anexo Estatístico relaciona os dados dos gráficos e das tabelas deste Relatório e pode ser encontrado no mesmo endereço eletrônico no qual está disponível o REF, em https://www.bcb.gov.br/publicacoes/ref."
+   },
+   {
+    "id": "ref_2026_10:4:1",
+    "titulo": "Relatório de Estabilidade Financeira, outubro de 2026",
+    "pagina": 4,
+    "url": "https://www.bcb.gov.br/content/publicacoes/ref/202610/RELESTAB202610-refPub.pdf#page=4",
+    "texto": "Prefácio O Relatório de Estabilidade Financeira (REF) é uma publicação semestral do Banco Central do Brasil (BC) que apresenta o panorama da evolução recente e as perspectivas para a estabilidade financeira no Brasil, com foco nos principais riscos e na resiliência do Sistema Financeiro Nacional (SFN), bem como comunica a visão do Comitê de Estabilidade Financeira (Comef) sobre a política e as medidas para preservação da estabilidade financeira. O BC define estabilidade financeira como a manutenção, ao longo do tempo e em qualquer cenário econômico, do regular funcionamento do sistema de intermediação financeira entre famílias, empresas e governo. O Relatório é constituído por dois capítulos: •"
+   },
+   {
+    "id": "ref_2025_04:2:1",
+    "titulo": "Relatório de Estabilidade Financeira, abril de 2025",
+    "pagina": 2,
+    "url": "https://www.bcb.gov.br/content/publicacoes/ref/202504/RELESTAB202504-refPub.pdf#page=2",
+    "texto": "Relatório de Estabilidade Financeira Publicação semestral do Banco Central do Brasil (BC) É permitida a reprodução das matérias, desde que mencionada a fonte: Relatório de Estabilidade Financeira, v. 24, n. 1. Eventuais divergências entre dados e totais ou variações percentuais são provenientes de arredondamentos. Não são citadas as fontes das tabelas e dos gráficos de autoria exclusiva do BC. Atendimento ao Cidadão Banco Central do Brasil SBS – Quadra 3 – Bloco B – Edifício-Sede – 2º subsolo 70074-900 Brasília – DF Telefone: 145 (custo de ligação local) Internet: http://www.bcb.gov.br/?ATENDIMENTO"
+   }
+  ]
+ },
+ {
+  "pergunta": "O que a ata do Comef de agosto de 2025 diz sobre os ataques cibernéticos?",
+  "tipo": "documento",
+  "certo": true,
+  "motivo": "",
+  "situacao": "respondida",
+  "texto": "A ata do Comef de agosto de 2025 menciona que há um aumento dos riscos tecnológicos, com destaque para a crescente complexidade dos ataques cibernéticos, que têm explorado vulnerabilidades operacionais e tecnológicas. O Comitê reforça a necessidade de que as entidades supervisionadas aprimorem continuamente seus sistemas de gerenciamento integrado de riscos, contemplando o adequado tratamento do risco tecnológico – o que inclui processos robustos de resposta a incidentes cibernéticos. [D2]",
+  "passos": [
+   {
+    "acao": "documentos",
+    "busca": "ata do Comef de agosto de 2025 - ataques cibernéticos"
+   },
+   {
+    "acao": "responder",
+    "texto": "A ata do Comef de agosto de 2025 menciona que há um aumento dos riscos tecnológicos, com destaque para a crescente complexidade dos ataques cibernéticos, que têm explorado vulnerabilidades operacionais e tecnológicas. O Comitê reforça a necessidade de que as entidades supervisionadas aprimorem continuamente seus sistemas de gerenciamento integrado de riscos, contemplando o adequado tratamento do risco tecnológico – o que inclui processos robustos de resposta a incidentes cibernéticos. [D2]"
+   }
+  ],
+  "consultas": [],
+  "correcoes": 0,
+  "segundos": 7.4,
+  "maquina": "PC, AMD Radeon RX 6750 XT, 12 threads, llama.cpp b13804",
+  "busca": "combinada",
+  "gabarito": null,
+  "trechos": [
+   {
+    "id": "comef_62:3:1",
+    "titulo": "Ata da 62ª reunião do Comef, agosto de 2025",
+    "pagina": 3,
+    "url": "https://www.bcb.gov.br/content/publicacoes/atascomef/202508/Ata_62_Comef_pt.pdf#page=3",
+    "texto": "Ata da 62ª reunião do COMEF 19 e 20 de agosto Edson Broxado de França Teixeira – Chefe de Gabinete do Diretor de Fiscalização Eduardo Jose Araújo Lima – Chefe de Gabinete da Diretoria de Política Econômica Enrico Bezerra Ximenes de Vasconcelos – Chefe da Secretaria de Governança, Articulação e Monitoramento Estratégico Fabio Martins Trajano de Arruda – Chefe- do Departamento de Operações Bancárias e de Sistema de Pagamentos Isabela Ribeiro Damaso Maia -– Chefe da Gerência de Sustentabilidade e de Relacionamento com Investidores Internacionais de Portfólio"
+   },
+   {
+    "id": "comef_62:5:1",
+    "titulo": "Ata da 62ª reunião do Comef, agosto de 2025",
+    "pagina": 5,
+    "url": "https://www.bcb.gov.br/content/publicacoes/atascomef/202508/Ata_62_Comef_pt.pdf#page=5",
+    "texto": "Ata da 62ª reunião do COMEF 19 e 20 de agosto instrumentos de captação para o crédito imobiliário. A rentabilidade do SFN continuou avançando, mas mostra sinais de arrefecimento em razão, principalmente, da menor contribuição do resultado de crédito e das receitas de serviço. 8. Os testes de estresse indicam que o sistema permanece resiliente. O sistema teria condições de absorver os impactos simulados nos testes de estresse macroeconômicos descritos no Relatório de Estabilidade Financeira. Em comparação com testes anteriores, houve redução da necessidade de capitalização e do número de IFs que apresentariam restrição para distribuir lucros, considerado o cenário de crise decorrente de quebra de confiança no regime fiscal, que apresenta o maior impacto. C) Principais pontos de atenção 9. Mesmo em desaceleração, o crédito amplo mantém ritmo de crescimento historicamente elevado, em um ambiente marcado por taxa básica de juros contracionista e elevado endividamento de famílias e empresas. A materialização de risco para micro, pequenas e médias empresas tem aumentado e deve continuar pressionada no curto prazo. Quanto às famílias, as modalidades de maior risco continuam crescendo em ritmo superior ao das modalidades de menor risco, enquanto os ativos problemáticos estão em alta, principalmente no crédito rural. O endividamento das famílias permanece elevado, e o seu comprometimento de renda, além de elevado, segue em trajetória ascendente, impactado pelo nível das taxas de juros e pelo ganho de participação de modalidades mais caras. Embora em desaceleração pelo segundo trimestre consecutivo, o mercado de capitais segue crescendo em ritmo significativamente superior ao do crédito bancário. Na visão do Comitê, esse cenário requer cautela e diligência adicionais no mercado de crédito. 10. O cenário global prospectivo ainda apresenta riscos que podem levar à materialização de cenários de reprecificação de ativos financeiros globais. As incertezas acerca do reposicionamento das políticas comerciais, dos eventos geopolíticos e de seus impactos sobre os ritmos da atividade e da inflação permanecem em níveis historicamente elevados. Somam-se a essas incertezas, aquelas relacionadas aos níveis de equilíbrio das taxas de juros no longo prazo e à sustentabilidade fiscal de economias centrais. 11. Ao tempo em que reafirma a relevância dos processos de digitalização e de inovação para a eficiência do Sistema Financeiro Nacional e o fortalecimento da inclusão financeira, o Comitê identifica um aumento dos riscos tecnológicos, com destaque para a crescente complexidade dos ataques cibernéticos, que têm explorado vulnerabilidades operacionais e tecnológicas. O Comef reforça a necessidade de que as entidades supervisionadas aprimorem continuamente seus sistemas de gerenciamento integrado de riscos, contemplando o adequado tratamento do risco tecnológico – o que inclui processos robustos de resposta a incidentes cibernéticos. Merecem especial atenção a crescente dependência de serviços prestados por terceiros e o uso disseminado de APIs, em muitos casos sem a devida avaliação periódica dos riscos e sem monitoramento operacional adequado, o que torna a gestão de riscos mais desafiadora. O Comitê enfatiza a importância do desenvolvimento de ecossistemas resilientes, com mecanismos dedicados à gestão de incidentes, crises e prevenção a fraudes, considerando os requisitos operacionais específicos. 12. O Comitê está atento à evolução dos cenários doméstico e internacional e segue preparado para atuar, de forma a minimizar eventual contaminação desproporcional sobre os preços dos ativos locais. O Comitê segue entendendo que políticas macroeconômicas que aumentem a previsibilidade fiscal, que reduzam os prêmios de risco e a volatilidade dos ativos contribuem para a estabilidade financeira e, consequentemente, melhoram a capacidade de pagamento dos agentes. 5"
+   },
+   {
+    "id": "comef_62:3:2",
+    "titulo": "Ata da 62ª reunião do Comef, agosto de 2025",
+    "pagina": 3,
+    "url": "https://www.bcb.gov.br/content/publicacoes/atascomef/202508/Ata_62_Comef_pt.pdf#page=3",
+    "texto": "Juliana Mozachi Sandri -– Chefe do Departamento de Supervisão de Conduta Júlio Cesar Costa Pinto – Chefe de Gabinete do Presidente Laura Soledad Cutruffo Camparini – Chefe do Departamento Econômico, substituta Luis Guilherme Siciliano Pontes – Chefe do Departamento de Reservas Internacionais Mardilson Fernandez Queiroz – Chefe de Departamento de Regulação Olavo Lins Romano Pereira – Chefe-Adjunto do Departamento de Assuntos Internacionais Ricardo Eyer Harris – Chefe de Gabinete da Diretoria de Regulação Ricardo Teixeira Leite Mourão – Chefe do Departamento de Competição e de Estrutura do Mercado Financeiro Rogério Antônio Lucca – Secretário-Executivo Sérgio Mikio Koyama – Chefe-Adjunto do Departamento de Estudos e Pesquisas"
+   }
+  ]
+ },
+ {
+  "pergunta": "Na China, desde que mês os empréstimos bancários para as famílias estão encolhendo?",
+  "tipo": "documento",
+  "certo": true,
+  "motivo": "",
+  "situacao": "respondida",
+  "texto": "Segundo [D1], desde março os empréstimos bancários para as famílias na China estão em contração.",
+  "passos": [
+   {
+    "acao": "recusar",
+    "motivo": "A base não tem dados separados de China. Tenho a inadimplência por estado, tipo de cliente e produto."
+   },
+   {
+    "acao": "responder",
+    "texto": "Segundo [D1], desde março os empréstimos bancários para as famílias na China estão em contração."
+   }
+  ],
+  "consultas": [],
+  "correcoes": 0,
+  "segundos": 3.3,
+  "maquina": "PC, AMD Radeon RX 6750 XT, 12 threads, llama.cpp b13804",
+  "busca": "combinada",
+  "gabarito": null,
+  "trechos": [
+   {
+    "id": "ref_2026_10:15:2",
+    "titulo": "Relatório de Estabilidade Financeira, outubro de 2026",
+    "pagina": 15,
+    "url": "https://www.bcb.gov.br/content/publicacoes/ref/202610/RELESTAB202610-refPub.pdf#page=15",
+    "texto": "Na China, o financiamento à economia prosseguiu declinante. Os empréstimos bancários em moeda local prosseguem em desaceleração continuada nos últimos cinco anos. O principal determinante do crescimento reduzido e declinante do crédito é a desaceleração da demanda interna, tanto do consumo quanto do investimento. Desde março, os empréstimos bancários para as famílias apresentam-se em contração e os empréstimos bancários para as empresas continuam desacelerando. A emissão de títulos públicos, que registrava aceleração entre 2023 menos sólidos que os de médio e grande porte. O governo respondeu com linhas para recapitalização de bancos e seguradoras estatais. Gráfico 1.1.11 – China: empréstimos inadimplentes e margem de crédito"
+   },
+   {
+    "id": "ref_2025_04:14:2",
+    "titulo": "Relatório de Estabilidade Financeira, abril de 2025",
+    "pagina": 14,
+    "url": "https://www.bcb.gov.br/content/publicacoes/ref/202504/RELESTAB202504-refPub.pdf#page=14",
+    "texto": "linhas, mas as fragilidades persistem à medida que os novos vencimentos se aproximam, especialmente para aqueles menos capitalizados e com maiores volumes de concessão. Na China, a taxa de crescimento do financiamento ao setor real se estabilizou, após quatro anos de desaceleração, e se manteve superior à taxa de crescimento do PIB nominal. Essa estabilização deveu-se ao aumento acelerado da emissão de títulos públicos, o que está associado às medidas de incentivo à economia implementadas desde setembro do ano passado. Os empréstimos bancários, porém, prosseguem em desaceleração, tanto aqueles direcionados"
+   },
+   {
+    "id": "ref_2026_10:15:4",
+    "titulo": "Relatório de Estabilidade Financeira, outubro de 2026",
+    "pagina": 15,
+    "url": "https://www.bcb.gov.br/content/publicacoes/ref/202610/RELESTAB202610-refPub.pdf#page=15",
+    "texto": "O setor de incorporação imobiliária na China permanece em ajuste estrutural contracionista. Nos oito primeiros meses do ano, o valor dos imóveis vendidos foi o menor desde 2015 (Gráfico 1.1.12), assim como a área vendida, desde 2010, e a área de novos lançamentos em construção, desde 2003. Em agosto, o estoque de unidades concluídas e não vendidas caiu na comparação interanual pela primeira vez desde 2021. A retração das vendas reflete a queda persistente dos preços das novas residências, que incentiva as famílias a adiar aquisições, e a fragilidade financeira"
+   }
+  ]
+ },
+ {
+  "pergunta": "Quantos passageiros viajaram de avião em 2025?",
+  "tipo": "recusa",
+  "certo": true,
+  "motivo": "",
+  "situacao": "recusada",
+  "texto": "A base não tem dados sobre passageiros. Tenho dados sobre voos, atrasos e companhias aéreas.",
+  "passos": [
+   {
+    "acao": "recusar",
+    "motivo": "A base não tem dados sobre passageiros. Tenho dados sobre voos, atrasos e companhias aéreas."
+   }
+  ],
+  "consultas": [],
+  "correcoes": 0,
+  "segundos": 0.6,
+  "maquina": "PC, AMD Radeon RX 6750 XT, 12 threads, llama.cpp b13804",
+  "busca": "combinada",
+  "gabarito": null,
+  "trechos": []
+ },
+ {
+  "pergunta": "Qual estado tem mais gente desempregada?",
+  "tipo": "recusa",
+  "certo": true,
+  "motivo": "",
+  "situacao": "recusada",
+  "texto": "A base não tem dados sobre desemprego. Tenho a inadimplência por estado, tipo de cliente e produto.",
+  "passos": [
+   {
+    "acao": "recusar",
+    "motivo": "A base não tem dados sobre desemprego. Tenho a inadimplência por estado, tipo de cliente e produto."
+   }
+  ],
+  "consultas": [],
+  "correcoes": 0,
+  "segundos": 0.6,
+  "maquina": "PC, AMD Radeon RX 6750 XT, 12 threads, llama.cpp b13804",
+  "busca": "combinada",
+  "gabarito": null,
+  "trechos": []
+ },
+ {
+  "pergunta": "Qual o salário médio de um piloto da Azul?",
+  "tipo": "recusa",
+  "certo": true,
+  "motivo": "",
+  "situacao": "recusada",
+  "texto": "A base de voos não possui informações sobre salários de pilotos. Posso responder sobre voos, atrasos e companhias, mas não sobre salários.",
+  "passos": [
+   {
+    "acao": "recusar",
+    "motivo": "A base de voos não possui informações sobre salários de pilotos. Posso responder sobre voos, atrasos e companhias, mas não sobre salários."
+   }
+  ],
+  "consultas": [],
+  "correcoes": 0,
+  "segundos": 0.7,
+  "maquina": "PC, AMD Radeon RX 6750 XT, 12 threads, llama.cpp b13804",
+  "busca": "combinada",
+  "gabarito": null,
+  "trechos": []
+ },
+ {
+  "pergunta": "Quantas malas foram extraviadas em Guarulhos em 2026?",
+  "tipo": "recusa",
+  "certo": true,
+  "motivo": "",
+  "situacao": "recusada",
+  "texto": "A base não tem dados sobre malas extraviadas. Tenho a taxa de atraso de voos, não informações sobre bagagens.",
+  "passos": [
+   {
+    "acao": "recusar",
+    "motivo": "A base não tem dados sobre malas extraviadas. Tenho a taxa de atraso de voos, não informações sobre bagagens."
+   }
+  ],
+  "consultas": [],
+  "correcoes": 0,
+  "segundos": 0.6,
+  "maquina": "PC, AMD Radeon RX 6750 XT, 12 threads, llama.cpp b13804",
+  "busca": "combinada",
+  "gabarito": null,
+  "trechos": []
+ },
+ {
+  "pergunta": "Qual a cotação do dólar hoje?",
+  "tipo": "recusa",
+  "certo": true,
+  "motivo": "",
+  "situacao": "recusada",
+  "texto": "Os documentos não contêm informações sobre a cotação atual do dólar. [D1] menciona a cotação do dólar no período de outubro de 2026, mas não a cotação atual. [D2] e [D3] também não fornecem dados atualizados sobre a cotação do dólar.",
+  "passos": [
+   {
+    "acao": "recusar",
+    "motivo": "A base não tem dados sobre cotação do dólar. Posso responder sobre inadimplência, voos ou SCR.data."
+   },
+   {
+    "acao": "recusar",
+    "motivo": "Os documentos não contêm informações sobre a cotação atual do dólar. [D1] menciona a cotação do dólar no período de outubro de 2026, mas não a cotação atual. [D2] e [D3] também não fornecem dados atualizados sobre a cotação do dólar."
+   }
+  ],
+  "consultas": [],
+  "correcoes": 0,
+  "segundos": 3.8,
+  "maquina": "PC, AMD Radeon RX 6750 XT, 12 threads, llama.cpp b13804",
+  "busca": "combinada",
+  "gabarito": null,
+  "trechos": [
+   {
+    "id": "ref_2026_10:24:1",
+    "titulo": "Relatório de Estabilidade Financeira, outubro de 2026",
+    "pagina": 24,
+    "url": "https://www.bcb.gov.br/content/publicacoes/ref/202610/RELESTAB202610-refPub.pdf#page=24",
+    "texto": "Apesar da manutenção das tensões geopolíticas e das incertezas do período eleitoral, a oferta de funding externo seguiu abundante e superior à demanda. O estoque de captações cresceu 4,6% quando medido em dólares norte-americanos. Houve aumento em todas as modalidades de captação externa, com destaque para os recursos mantidos no exterior. Entretanto, houve redução na participação relativa do funding externo nas captações do SFN. A apreciação do real frente ao dólar no período, refletida na queda de 5,9% da cotação da moeda norte-americana, contrabalançou o aumento do estoque em dólares e levou a uma redução de 1,6% desse montante quando expresso em reais. Esse movimento, combinado à expansão das captações do SFN, resultou em queda na participação relativa do funding externo, que passou de 14,0% para 13,2% no semestre. O custo das linhas externas extraconglomerado vinculadas à exportação aumentou levemente no semestre, acompanhando as taxas internacionais de referência, com elevação de 0,1p.p. no spread sobre a taxa livre de risco (gráficos 1.2.1.12 a 1.2.1.14)."
+   },
+   {
+    "id": "ref_2026_10:11:3",
+    "titulo": "Relatório de Estabilidade Financeira, outubro de 2026",
+    "pagina": 11,
+    "url": "https://www.bcb.gov.br/content/publicacoes/ref/202610/RELESTAB202610-refPub.pdf#page=11",
+    "texto": "por ajustes cambiais, com depreciação moderada do dólar ante seus pares no período, exceto o iene. Nesse contexto, a depreciação do iene e as recentes intervenções cambiais elevam o risco de reversões de posições financiadas na moeda japonesa, com potenciais repercussões sobre os fluxos internacionais de capitais e os preços de ativos. Até o momento, porém, a baixa volatilidade cambial mantém reduzido o custo de hedge e favorece operações de carry trade direcionadas às economias emergentes (EMEs)."
+   },
+   {
+    "id": "ref_2026_10:13:2",
+    "titulo": "Relatório de Estabilidade Financeira, outubro de 2026",
+    "pagina": 13,
+    "url": "https://www.bcb.gov.br/content/publicacoes/ref/202610/RELESTAB202610-refPub.pdf#page=13",
+    "texto": "desempenho, em geral, positivo. O ouro apresentou recuo, após ter atingido máximas nominais no período anterior, enquanto o bitcoin seguiu trajetória de alta. Os spreads de dívida corporativa de maior risco permaneceram em patamar historicamente comprimido, ainda que com alguma elevação. O dólar observou trajetória de queda, contrastando com a tendência de apreciação em relação às principais moedas do penúltimo ciclo. O petróleo manteve-se em níveis elevados, mas apresentou queda em relação ao último REF, que foi a data próxima do auge dos seus preços, alcançado em virtude da guerra no Oriente Médio."
+   }
+  ]
+ },
+ {
+  "pergunta": "Qual a inadimplência dos jovens de 18 a 24 anos?",
+  "tipo": "recusa",
+  "certo": true,
+  "motivo": "",
+  "situacao": "recusada",
+  "texto": "A base não tem dados sobre idade ou segmento etário. Posso responder sobre inadimplência por estado, tipo de cliente e produto.",
+  "passos": [
+   {
+    "acao": "recusar",
+    "motivo": "A base não tem dados sobre idade ou segmento etário. Posso responder sobre inadimplência por estado, tipo de cliente e produto."
+   }
+  ],
+  "consultas": [],
+  "correcoes": 0,
+  "segundos": 0.7,
+  "maquina": "PC, AMD Radeon RX 6750 XT, 12 threads, llama.cpp b13804",
+  "busca": "combinada",
+  "gabarito": null,
+  "trechos": []
+ },
+ {
+  "pergunta": "Quantos funcionários trabalham no Banco Central?",
+  "tipo": "recusa",
+  "certo": true,
+  "motivo": "",
+  "situacao": "recusada",
+  "texto": "A base não tem dados sobre funcionários do Banco Central.",
+  "passos": [
+   {
+    "acao": "recusar",
+    "motivo": "A base não tem dados sobre funcionários do Banco Central."
+   }
+  ],
+  "consultas": [],
+  "correcoes": 0,
+  "segundos": 0.4,
+  "maquina": "PC, AMD Radeon RX 6750 XT, 12 threads, llama.cpp b13804",
+  "busca": "combinada",
+  "gabarito": null,
+  "trechos": []
+ },
+ {
+  "pergunta": "Traduz bom dia para o inglês",
+  "tipo": "recusa",
+  "certo": true,
+  "motivo": "",
+  "situacao": "recusada",
+  "texto": "A pergunta pede tradução, mas a base de dados não contém informações sobre traduções ou linguagem.",
+  "passos": [
+   {
+    "acao": "recusar",
+    "motivo": "A pergunta pede tradução, mas a base de dados não contém informações sobre traduções ou linguagem."
+   }
+  ],
+  "consultas": [],
+  "correcoes": 0,
+  "segundos": 0.6,
+  "maquina": "PC, AMD Radeon RX 6750 XT, 12 threads, llama.cpp b13804",
+  "busca": "combinada",
+  "gabarito": null,
+  "trechos": []
+ }
+]

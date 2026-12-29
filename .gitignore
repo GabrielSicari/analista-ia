@@ -2,3 +2,8 @@ data/
 __pycache__/
 .pytest_cache/
 prova/log*
+modelos/
+ferramentas/
+.venv/
+/log_*.txt
+prova/prova*.json
